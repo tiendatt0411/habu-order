@@ -211,8 +211,6 @@
       font: 400 1.5cqw/1.5 'Be Vietnam Pro', sans-serif; color: #1d2740;
     }
     .h-bottom .h-break { display: block; }
-    .h-spark { left: 91.2%; top: 83%; width: 3.6%; z-index: 1; color: #fff; filter: drop-shadow(0 0 .6cqw rgba(255, 255, 255, .9)); animation: hbTwinkle 3.2s ease-in-out infinite; }
-    @keyframes hbTwinkle { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.05); } }
     .h-path-anim { animation: hbDash 30s linear infinite; }
     @keyframes hbDash { to { stroke-dashoffset: -400; } }
 
@@ -238,10 +236,9 @@
       .h-link:hover { transform: translateX(4px); }
       .h-bottom { order: 6; margin-top: 26px; max-width: 560px; font-size: clamp(14px, 3.8vw, 16px); }
       .h-bottom .h-break { display: inline; }
-      .h-spark { position: absolute !important; left: auto !important; right: 6% !important; top: 30% !important; width: 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .h-spark, .h-path-anim { animation: none; }
+      .h-path-anim { animation: none; }
     }
 
     /* =================== Ô CHỌN PHÂN LOẠI =================== */
@@ -592,7 +589,6 @@
 
         <p class="hp h-bottom">HàBu Order mua hộ trực tiếp từ Olive Young, Musinsa, Coupang, KREAM...<span class="h-break"> Tự động quy đổi tỷ giá và ship thẳng đường Air chỉ <span style="white-space:nowrap">3-5 ngày.</span></span></p>
 
-        <svg class="hp h-spark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0c1.2 9.5 5.6 16 20 20-14.4 4-18.8 10.5-20 20-1.2-9.5-5.6-16-20-20 14.4-4 18.8-10.5 20-20z"/></svg>
       </div>
     </section>
 
