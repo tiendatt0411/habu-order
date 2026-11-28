@@ -11,9 +11,7 @@
   <!-- Tesseract (đọc chữ trong ảnh) giờ chỉ tải khi khách dùng tính năng Gửi ảnh -> web mở nhanh hơn -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Montserrat:wght@800;900&family=Luckiest+Guy&family=Meow+Script&family=Playball&display=swap" rel="stylesheet">
-  <!-- Chỉ lấy riêng chữ "đ" của Dancing Script: chữ "đ" của Playball bị cách điệu khó đọc -->
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&text=%C4%91&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,600&family=Montserrat:wght@800;900&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="sky.jpg">
   <script>
     tailwind.config = {
@@ -130,158 +128,124 @@
       background: #7dd3fc;
       border-radius: 9999px;
     }
-    /* =================== BANNER ĐẦU TRANG (thiết kế Canva "D-2") =================== */
-    /* Máy tính: các phần tử đặt theo % như bản thiết kế, chữ co giãn theo bề rộng banner (cqw) */
+    /* =================== BANNER ĐẦU TRANG (thiết kế 11/2026: nền trời xanh – kem) =================== */
+    /* Máy tính: đặt theo % như bản thiết kế 1376×768, chữ co giãn theo bề rộng banner (cqw) */
     .habu-hero {
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-      background: #6aa6dc url('sky.jpg') center / cover no-repeat;
-      --fs-title: 7.02cqw;
-      --fs-script: 3.41cqw;
-      --fs-link: 1.73cqw;
-      --fs-bottom: 1.72cqw;
+      position: relative; overflow: hidden; isolation: isolate; color: #15244d;
+      background:
+        radial-gradient(ellipse 60% 55% at 50% 52%, rgba(255, 255, 255, .55), transparent 70%),
+        linear-gradient(168deg, #c9e4f5 0%, #d7ebf6 34%, #eaf0ee 62%, #f6ebda 100%);
     }
-    .habu-hero .hero-sky {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; z-index: -2; pointer-events: none;
-    }
-    .habu-hero .hero-snow { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
     .hero-stage {
       position: relative; margin: 0 auto; width: 100%; max-width: 1680px;
-      aspect-ratio: 2.174; container-type: inline-size;
+      aspect-ratio: 1.79; container-type: inline-size;
     }
     .hero-stage .hp { position: absolute; }
-    .h-logo   { left: 6.06%; top: 7.5%; width: 12.4%; }
-    .h-heart  { width: 5.6%; filter: drop-shadow(0 0.3cqw 0.5cqw rgba(30, 70, 130, .25)); }
-    .h-heart-1 { left: 25%; top: 19%; }
-    .h-heart-2 { left: 69.5%; top: 7%; z-index: 2; }
-    .h-flake  { filter: drop-shadow(0 0.2cqw 0.4cqw rgba(30, 70, 130, .2)); }
-    .h-flake-1 { left: 77.5%; top: 27.6%; width: 4.7%; }
-    .h-flake-2 { left: 65.9%; top: 43.2%; width: 3.9%; }
-    .h-flake-3 { left: 88.1%; top: 45.2%; width: 1.9%; }
-    .h-flake-4 { left: 4.1%;  top: 57.3%; width: 3.1%; }
-    .h-flake-5 { left: 11.6%; top: 71.6%; width: 1.75%; opacity: .7; }
-    .h-flake-6 { left: 28.25%; top: 59.8%; width: 1.1%; opacity: .8; }
+    .h-paths { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .h-art {
+      left: .4%; top: 1.5%; width: 25.5%; aspect-ratio: 640 / 516; z-index: 0; opacity: .5;
+      background: linear-gradient(160deg, #6f9ccb 0%, #88b0d8 55%, #b9d2ea 100%);
+      -webkit-mask: url('logo-white.webp') center / contain no-repeat; mask: url('logo-white.webp') center / contain no-repeat;
+    }
+    .h-art-fade {
+      left: 0; top: 0; width: 32%; height: 42%; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse 60% 55% at 100% 100%, rgba(232, 240, 240, .85), transparent 70%);
+    }
     .h-title {
-      left: 29.1%; top: 9.2%; margin: 0;
-      font-family: 'Luckiest Guy', 'Montserrat', sans-serif; font-weight: 400;
-      font-size: var(--fs-title); line-height: 1.1; letter-spacing: .03em; white-space: nowrap;
-      background: linear-gradient(90deg, #dbefff 0%, #564f96 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 0 .2cqw rgba(255, 255, 255, .9)) drop-shadow(0 .22cqw .3cqw rgba(40, 80, 150, .38));
+      left: 0; right: 0; top: 9.5%; margin: 0; text-align: center; z-index: 2;
+      font-family: 'Marcellus', 'Be Vietnam Pro', serif; font-weight: 400; color: #15244d;
+      font-size: 6.4cqw; line-height: 1.05; letter-spacing: .045em; white-space: nowrap;
+      text-shadow: 0 .12cqw .5cqw rgba(255, 255, 255, .6);
+    }
+    .h-pill {
+      left: 50%; top: 22.6%; transform: translateX(-50%); z-index: 2; white-space: nowrap;
+      padding: .5cqw 1.6cqw; border-radius: 999px; background: #1b2a4f; color: #fff;
+      font: 500 1.22cqw/1.25 'Be Vietnam Pro', sans-serif; letter-spacing: .01em;
+      box-shadow: 0 .35cqw .9cqw rgba(20, 40, 80, .28), inset 0 0 0 .1cqw rgba(255, 255, 255, .22);
     }
     .h-script {
-      left: 1.2%; top: 42.3%; width: 36%; margin: 0; text-align: center;
-      font-family: 'Meow Script', cursive; font-size: var(--fs-script); line-height: 1.47; color: #f3fafe;
-      text-shadow: 0 0 .25cqw #fff, 0 0 .7cqw rgba(255, 255, 255, .85), 0 0 1.5cqw rgba(170, 215, 255, .9);
+      left: 4.7%; top: 42%; width: 33%; margin: 0; z-index: 2;
+      font: italic 400 3.6cqw/1.2 'Be Vietnam Pro', sans-serif; color: #15244d; letter-spacing: -.01em;
     }
-    .h-moon { left: 46.9%; top: 22.1%; width: 7.25%; z-index: 3; }
-    .h-pill {
-      left: 53.6%; top: 36.4%; z-index: 3; white-space: nowrap;
-      padding: .46cqw 1.15cqw; border-radius: 999px; background: #26688f; color: #f6e086;
-      font: 700 .85cqw/1.2 'Be Vietnam Pro', sans-serif;
-      box-shadow: 0 .3cqw .9cqw rgba(15, 45, 80, .3), inset 0 0 0 .08cqw rgba(255, 255, 255, .15);
+    .h-script b { font-weight: 400; color: #b67a37; }
+    .h-plane { left: 48.6%; top: 35.2%; width: 2.4%; z-index: 1; color: #8eaed0; transform: rotate(8deg); }
+    .h-pack { left: 35.2%; top: 49%; width: 29.8%; z-index: 3; }
+    .h-box {
+      position: absolute; left: 1.2%; top: -40%; width: 34%; z-index: 4; display: block;
+      filter: drop-shadow(0 1.1cqw 1cqw rgba(60, 40, 15, .28));
     }
-    /* Cụm treo: dây + thẻ HABU + móc + thẻ vàng – đung đưa nhẹ quanh điểm treo dưới mặt trăng */
-    .h-swing {
-      left: 39.5%; top: 36.2%; width: 22.2%; z-index: 4;
-      display: flex; flex-direction: column; align-items: center;
-      transform-origin: 50% 0; animation: hbSwing 4.8s ease-in-out infinite;
-    }
-    @keyframes hbSwing { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
-    .h-string { width: .12cqw; height: 2.5cqw; background: rgba(255, 255, 255, .85); }
-    .h-tag {
-      width: 2.75cqw; height: 1.85cqw; border-radius: .35cqw; background: #fab51f;
-      border: .08cqw solid rgba(120, 70, 0, .6); box-shadow: 0 .15cqw .4cqw rgba(0, 0, 0, .2);
-      display: flex; align-items: center; justify-content: center;
-      font: 900 .58cqw/1 'Be Vietnam Pro', sans-serif; color: #1f2937; letter-spacing: .02em;
-    }
-    .h-hook { width: 1.3cqw; height: 1cqw; margin-top: -.05cqw; }
-    .h-ropes { width: 100%; height: 2.6cqw; display: block; margin-top: -.1cqw; }
     .h-card {
-      width: 100%; font-size: 1cqw; position: relative; color: #211859;
-      border-radius: .9em; padding: .95em 1.05em .85em;
-      background: linear-gradient(170deg, #e2b477 0%, #d39b59 45%, #c08641 100%);
-      border: .14em solid #f6d7a7;
-      box-shadow: 0 1.6em 3em rgba(20, 40, 80, .32), inset 0 .1em 0 rgba(255, 255, 255, .35);
+      width: 100%; font-size: 1cqw; position: relative; color: #1b2a4f;
+      border-radius: 1.1em; padding: 1.35em 1.5em 1.2em;
+      background: linear-gradient(165deg, #edc388 0%, #e1ac69 50%, #d49b56 100%);
+      box-shadow: 0 2.2em 3.6em rgba(80, 55, 20, .25), inset 0 .12em 0 rgba(255, 255, 255, .45), inset 0 0 0 .08em rgba(255, 240, 215, .55);
       font-family: 'Be Vietnam Pro', sans-serif;
     }
-    .h-card-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: .55em; border-bottom: .07em solid rgba(80, 45, 10, .25); }
-    .h-card-label { background: #0e4163; color: #fde7a6; font-weight: 900; font-size: .58em; letter-spacing: .06em; padding: .35em .75em; border-radius: .35em; }
-    .h-card-route { font-weight: 800; font-size: .74em; color: #211859; }
+    .h-card-top { display: flex; justify-content: flex-end; align-items: center; min-height: 2.6em; padding-bottom: .9em; }
+    .h-card-route { font-weight: 700; font-size: .98em; color: #1b2a4f; letter-spacing: .02em; }
     .h-card-panel {
-      margin-top: .8em; padding: .85em .9em; border-radius: .7em; border: .07em solid #9e7029;
-      background: radial-gradient(circle at 40% 40%, #f5ecd5 0%, #e8d7ae 70%, #d8be82 100%);
-      display: flex; justify-content: space-between; align-items: center; gap: .6em;
-      box-shadow: inset 0 0 .6em rgba(120, 80, 20, .18);
+      padding: 1.15em 1.25em; border-radius: .95em;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 251, 243, .82));
+      border: .08em solid rgba(255, 255, 255, .9);
+      box-shadow: 0 .4em 1.2em rgba(120, 80, 20, .18), inset 0 0 0 .08em rgba(180, 130, 60, .12);
+      display: flex; justify-content: space-between; align-items: center; gap: .8em;
     }
-    .h-card-name { font-weight: 900; font-size: 1.12em; line-height: 1.15; color: #211859; }
-    .h-card-sub { font-weight: 700; font-size: .7em; margin-top: .15em; color: #211859; }
-    .h-card-phones { font-weight: 800; font-size: .72em; margin-top: .45em; color: #a04a28; white-space: nowrap; }
+    .h-card-name { font-weight: 800; font-size: 1.42em; line-height: 1.15; color: #1b2a4f; letter-spacing: .01em; }
+    .h-card-sub { font-weight: 500; font-size: .95em; margin-top: .3em; color: #1b2a4f; }
+    .h-card-phones { display: flex; align-items: center; gap: .35em; font-weight: 600; font-size: .98em; margin-top: .55em; color: #8a4f2a; white-space: nowrap; }
+    .h-card-phones svg { width: 1.05em; height: 1.05em; flex-shrink: 0; color: #9b3f7c; }
     .h-card-phones a { color: inherit; text-decoration: none; }
     .h-card-phones a:hover { text-decoration: underline; }
-    .h-card-logo { width: 4.2em; height: 4.2em; border-radius: 50%; background: #fff; object-fit: contain; padding: .15em; flex-shrink: 0; box-shadow: 0 0 0 .07em rgba(33, 24, 89, .25); }
-    .h-card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 1.05em; font-size: .72em; font-weight: 700; color: #3b2508; }
-    .h-card-code { background: #fff; color: #1f2937; font-family: ui-monospace, monospace; font-size: .92em; font-weight: 700; padding: .25em .6em; border-radius: .35em; }
-    .h-links { left: 68.75%; top: 59.3%; display: flex; flex-direction: column; gap: .2cqw; z-index: 5; }
+    .h-card-logo { width: 5.4em; height: 5.4em; border-radius: 50%; background: #fff; object-fit: contain; padding: .25em; flex-shrink: 0; box-shadow: 0 .25em .7em rgba(27, 42, 79, .2), 0 0 0 .1em rgba(27, 42, 79, .12); }
+    .h-card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25em; font-size: .95em; font-weight: 500; color: #3a2a14; }
+    .h-card-code { background: #fff; color: #1f2937; font-size: .82em; font-weight: 700; padding: .35em .7em; border-radius: .4em; letter-spacing: .02em; box-shadow: 0 .15em .4em rgba(0, 0, 0, .08); }
+    .h-links { left: 72.2%; top: 58.5%; display: flex; flex-direction: column; gap: 1.15cqw; z-index: 5; }
     .h-link {
-      display: inline-flex; align-items: center; gap: .75cqw; background: none; border: 0; padding: .1cqw 0; cursor: pointer;
-      font-family: 'Dancing Script', 'Playball', cursive; font-size: var(--fs-link); line-height: 1.2; color: #fff; white-space: nowrap; text-align: left;
-      text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em;
-      text-shadow: 0 .08cqw .25cqw rgba(20, 50, 90, .35); transition: transform .2s ease, color .2s ease;
+      display: inline-flex; align-items: center; gap: 1cqw; background: none; border: 0; padding: .1cqw 0; cursor: pointer;
+      font: 400 1.95cqw/1.2 'Be Vietnam Pro', sans-serif; color: #1b2a4f; white-space: nowrap; text-align: left;
+      transition: transform .2s ease, color .2s ease;
     }
-    .h-link:hover { transform: translateX(.4cqw); color: #fff7d1; }
-    .h-link svg { width: 1.45em; height: 1.45em; flex-shrink: 0; filter: drop-shadow(0 .08cqw .2cqw rgba(20, 50, 90, .3)); }
+    .h-link:hover { transform: translateX(.4cqw); color: #b67a37; }
+    .h-link svg { width: 1.45em; height: 1.45em; flex-shrink: 0; }
     .h-bottom {
-      left: 0; right: 0; top: 86.4%; margin: 0; text-align: center; letter-spacing: .02em;
-      font-family: 'Dancing Script', 'Playball', cursive; font-size: var(--fs-bottom); line-height: 1.2; color: #fce399;
-      -webkit-text-stroke: .045em #fce399; paint-order: stroke fill;
-      text-shadow: 0 .1cqw 0 #7a4c14, 0 .16cqw .32cqw rgba(60, 38, 8, .6);
+      left: 0; right: 0; top: 88.3%; margin: 0 auto; text-align: center; z-index: 2;
+      font: 400 1.5cqw/1.5 'Be Vietnam Pro', sans-serif; color: #1d2740;
     }
     .h-bottom .h-break { display: block; }
-    /* Tuyết rơi */
-    .snow-flake { position: absolute; top: -6%; animation: hbFall linear infinite; will-change: transform; }
-    .snow-flake > span { display: block; animation: hbSway ease-in-out infinite alternate; }
-    .snow-flake img { display: block; width: 100%; height: auto; }
-    .snow-dot { border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, .9); }
-    @keyframes hbFall { to { transform: translateY(112vh); } }
-    @keyframes hbSway { from { transform: translateX(-18px) rotate(-25deg); } to { transform: translateX(18px) rotate(25deg); } }
+    .h-spark { left: 91.2%; top: 83%; width: 3.6%; z-index: 1; color: #fff; filter: drop-shadow(0 0 .6cqw rgba(255, 255, 255, .9)); animation: hbTwinkle 3.2s ease-in-out infinite; }
+    @keyframes hbTwinkle { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.05); } }
+    .h-fly { animation: hbFly 5.5s ease-in-out infinite; }
+    @keyframes hbFly { 0%, 100% { transform: translate(0, 0) rotate(8deg); } 50% { transform: translate(.6cqw, -.45cqw) rotate(4deg); } }
+    .h-path-anim { animation: hbDash 30s linear infinite; }
+    @keyframes hbDash { to { stroke-dashoffset: -400; } }
 
     /* Điện thoại & máy tính bảng: xếp dọc */
     @media (max-width: 1023px) {
-      .habu-hero { --fs-title: clamp(40px, 12.5vw, 64px); --fs-script: clamp(26px, 7.6vw, 40px); --fs-link: clamp(21px, 6vw, 28px); --fs-bottom: clamp(16px, 4.5vw, 21px); }
-      .hero-stage { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; padding: 26px 16px 34px; container-type: normal; }
-      .hero-stage .hp { position: relative; left: auto; right: auto; top: auto; }
-      .h-logo { order: 1; width: 104px; }
-      .h-title { order: 2; margin-top: 4px; font-size: var(--fs-title); filter: drop-shadow(0 0 3px rgba(255, 255, 255, .85)) drop-shadow(0 4px 8px rgba(40, 60, 130, .25)); }
-      .h-heart { position: absolute !important; width: 44px; }
-      .h-heart-1 { left: 1.5% !important; top: 128px !important; }
-      .h-heart-2 { right: 2% !important; left: auto !important; top: 92px !important; }
-      .h-script { order: 3; width: 100%; margin-top: 10px; text-shadow: 0 0 3px #fff, 0 0 9px rgba(255, 255, 255, .85), 0 0 18px rgba(170, 215, 255, .9); }
-      .h-pill { order: 4; margin-top: 16px; padding: 6px 14px; font-size: 12px; }
-      .h-moon { order: 5; width: 84px; margin-top: 10px; }
-      .h-swing { order: 6; width: min(330px, 88vw); margin-top: -4px; }
-      .h-string { width: 2px; height: 22px; }
-      .h-tag { width: 38px; height: 25px; border-radius: 5px; font-size: 9px; border-width: 1px; }
-      .h-hook { width: 18px; height: 14px; }
-      .h-ropes { height: 30px; }
-      .h-card { font-size: min(14.5px, 3.95vw); }
-      .h-links { order: 7; margin-top: 26px; gap: 10px; align-items: flex-start; }
-      .h-link { gap: 10px; padding: 4px 0; text-shadow: 0 1px 3px rgba(20, 50, 90, .35); }
+      .hero-stage { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; padding: 30px 18px 38px; container-type: normal; }
+      .hero-stage .hp { position: relative; left: auto; right: auto; top: auto; transform: none; }
+      .h-paths { display: none; }
+      .h-art { position: absolute !important; left: -40px !important; top: -10px !important; width: 230px; opacity: .38; }
+      .h-art-fade { display: none; }
+      .h-title { order: 1; font-size: clamp(38px, 11.2vw, 64px); margin-top: 6px; }
+      .h-pill { order: 2; margin-top: 12px; padding: 7px 18px; font-size: clamp(13px, 3.5vw, 15px); }
+      .h-plane { display: none; }
+      .h-script { order: 3; width: 100%; margin-top: 22px; text-align: center; font-size: clamp(27px, 7.6vw, 40px); }
+      .h-script .h-br { display: none; }
+      .h-pack { order: 4; width: min(400px, 92vw); margin-top: 64px; }
+      .h-box { top: -52px; width: 112px; left: 10px; }
+      .h-card { font-size: min(14px, 3.55vw); }
+      .h-card-logo { width: 4.3em; height: 4.3em; }
+      .h-card-panel { padding: 1em; }
+      .h-card-phones { flex-wrap: wrap; white-space: normal; row-gap: .1em; }
+      .h-links { order: 5; margin-top: 30px; gap: 14px; align-items: flex-start; }
+      .h-link { font-size: clamp(19px, 5.2vw, 24px); gap: 12px; }
       .h-link:hover { transform: translateX(4px); }
+      .h-bottom { order: 6; margin-top: 26px; max-width: 560px; font-size: clamp(14px, 3.8vw, 16px); }
       .h-bottom .h-break { display: inline; }
-      .h-bottom { order: 8; margin-top: 22px; max-width: 560px; text-shadow: 0 1px 0 #8a5a1c, 0 2px 4px rgba(70, 45, 10, .55); }
-      .h-flake { position: absolute !important; }
-      .h-flake-1 { left: auto !important; right: 5% !important; top: 34% !important; width: 40px; }
-      .h-flake-2 { left: 7% !important; top: 37% !important; width: 32px; }
-      .h-flake-3 { left: auto !important; right: 5% !important; top: 74% !important; width: 24px; }
-      .h-flake-4 { left: 3% !important; top: 81% !important; width: 26px; }
-      .h-flake-5, .h-flake-6 { display: none; }
+      .h-spark { position: absolute !important; left: auto !important; right: 6% !important; top: 30% !important; width: 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .h-swing { animation: none; }
-      .habu-hero .hero-snow { display: none; }
+      .h-spark, .h-fly, .h-path-anim { animation: none; }
     }
 
     /* =================== Ô CHỌN PHÂN LOẠI =================== */
@@ -480,6 +444,8 @@
           <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
           <span>Sale</span>
         </button>
+
+        <button type="button" id="navBtn-policy" onclick="switchPageView('policy')" class="nav-nike-link">Chính sách</button>
       </nav>
 
       <!-- KHUNG BÊN PHẢI -->
@@ -529,53 +495,75 @@
       <button type="button" onclick="switchPageView('catalog', { filterType: 'mall', value: 'KREAM' })" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">👟 KREAM</button>
       <button type="button" onclick="switchPageView('lens')" class="shrink-0 px-3 py-1.5 rounded-full bg-sky-50 text-sky-700">📸 Gửi ảnh báo giá</button>
       <button type="button" onclick="switchPageView('order')" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-50 text-amber-800">🛒 Đơn hàng</button>
+      <button type="button" onclick="switchPageView('policy')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">📄 Chính sách</button>
     </nav>
   </header>
 
   <!-- ================= VIEW 1: TRANG GIỚI THIỆU ================= -->
   <main id="view-intro" class="page-view active-view flex-1">
     
-    <!-- BANNER ĐẦU TRANG (thay cho khung xanh "MUA HỘ & VẬN CHUYỂN...") -->
+    <!-- BANNER ĐẦU TRANG (thiết kế 11/2026: nền trời xanh – kem, thẻ vàng, thùng HÀBU AIR CARGO) -->
     <section class="habu-hero" id="habuHero" aria-label="HàBu Order – Order & vận chuyển hàng Hàn">
-      <video class="hero-sky" id="heroSkyVideo" autoplay muted loop playsinline preload="auto" poster="sky.jpg" aria-hidden="true">
-        <source src="sky.mp4" type="video/mp4">
-      </video>
-      <div class="hero-snow" id="heroSnow" aria-hidden="true"></div>
-
       <div class="hero-stage">
-        <img class="hp h-logo" src="logo-white.webp" alt="Logo HàBu Order – Busan & Hà Nội" width="640" height="516" />
-        <img class="hp h-heart h-heart-1" src="heart.webp" alt="" aria-hidden="true" width="237" height="240" />
-        <img class="hp h-heart h-heart-2" src="heart.webp" alt="" aria-hidden="true" width="237" height="240" />
-        <img class="hp h-flake h-flake-1" src="snowflake.webp" alt="" aria-hidden="true" />
-        <img class="hp h-flake h-flake-2" src="snowflake.webp" alt="" aria-hidden="true" />
-        <img class="hp h-flake h-flake-3" src="snowflake.webp" alt="" aria-hidden="true" />
-        <img class="hp h-flake h-flake-4" src="snowflake.webp" alt="" aria-hidden="true" />
-        <img class="hp h-flake h-flake-5" src="snowflake.webp" alt="" aria-hidden="true" />
-        <img class="hp h-flake h-flake-6" src="snowflake.webp" alt="" aria-hidden="true" />
+        <svg class="h-paths" viewBox="0 0 1376 768" fill="none" aria-hidden="true">
+          <g stroke="#9db8d6" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round" opacity=".85">
+            <path class="h-path-anim" d="M352 210 C 470 226, 580 262, 668 286"/>
+            <path class="h-path-anim" d="M728 300 C 880 336, 1150 318, 1214 178 C 1248 104, 1090 44, 958 -6"/>
+            <path class="h-path-anim" d="M-10 546 C 140 604, 330 606, 486 562"/>
+            <path class="h-path-anim" d="M742 372 C 808 334, 872 312, 930 300"/>
+          </g>
+        </svg>
+        <div class="hp h-art" role="img" aria-label="Cầu Gwangan Busan và Khuê Văn Các Hà Nội"></div>
+        <div class="hp h-art-fade" aria-hidden="true"></div>
 
-        <h1 class="hp h-title" aria-label="HÀBU ORDER">HÀBU ORDeR</h1>
+        <h1 class="hp h-title">HÀBU ORDER</h1>
+        <div class="hp h-pill">✈ Gimhae (PUS) → Nội Bài (HAN)</div>
 
-        <p class="hp h-script">Order &amp; Vận chuyển hàng Hàn<br/>về tận tay Bạn</p>
+        <svg class="hp h-plane h-fly" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.2v-1.7l-8.1-5.1V3.6c0-.8-.6-1.6-1.4-1.6s-1.4.8-1.4 1.6v4.8L2.5 13.5v1.7l8.1-2.5v4.8l-2.1 1.6v1.3l3.5-1 3.5 1v-1.3l-2.1-1.6v-4.8z"/></svg>
 
-        <div class="hp h-pill">✈ Gimhae (PUS) ➔ Nội Bài (HAN)</div>
-        <img class="hp h-moon" src="moon.webp" alt="" aria-hidden="true" width="282" height="254" />
+        <p class="hp h-script">Order &amp; Vận<br class="h-br"/> chuyển hàng Hàn<br/> <b>về tận tay Bạn</b></p>
 
-        <!-- Cụm treo đung đưa: dây, thẻ HABU, móc, dây chữ V, thẻ vàng -->
-        <div class="hp h-swing">
-          <div class="h-string"></div>
-          <div class="h-tag">HABU</div>
-          <svg class="h-hook" viewBox="0 0 24 18" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 0v7a4 4 0 1 0 4 4"/></svg>
-          <svg class="h-ropes" viewBox="0 0 260 40" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" aria-hidden="true"><path d="M130 0 L12 40 M130 0 L248 40"/></svg>
+        <div class="hp h-pack">
+          <!-- Thùng carton HÀBU AIR CARGO -->
+          <svg class="h-box" viewBox="0 0 210 190" aria-hidden="true">
+            <defs>
+              <linearGradient id="hbBoxTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecc597"/><stop offset="1" stop-color="#dcaa72"/></linearGradient>
+              <linearGradient id="hbBoxRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dba970"/><stop offset="1" stop-color="#c79258"/></linearGradient>
+              <linearGradient id="hbBoxLeft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7834f"/><stop offset="1" stop-color="#a06f3f"/></linearGradient>
+            </defs>
+            <g stroke="#8a5d2f" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M12 46 L146 16 L198 40 L64 72 Z" fill="url(#hbBoxTop)"/>
+              <path d="M12 46 L64 72 L64 174 L12 146 Z" fill="url(#hbBoxLeft)"/>
+              <path d="M64 72 L198 40 L198 140 L64 174 Z" fill="url(#hbBoxRight)"/>
+            </g>
+            <!-- băng keo -->
+            <path d="M38 59 L172 28 L184 34 L50 65 Z" fill="#c99a63" opacity=".75"/>
+            <path d="M38 59 L50 65 L50 92 L38 86 Z" fill="#a7774a" opacity=".8"/>
+            <!-- ký hiệu hàng dễ vỡ -->
+            <g fill="none" stroke="#3b2a18" stroke-width="1.6" opacity=".75">
+              <path d="M24 112 l0 9 m-4 -5 l4 -4 l4 4"/><path d="M36 118 l0 9 m-4 -5 l4 -4 l4 4"/>
+              <path d="M46 128 c0 -5 6 -5 6 0 l-3 5 z"/>
+            </g>
+            <!-- chữ trên mặt lớn: nghiêng theo mặt thùng -->
+            <g transform="matrix(1 -0.239 0 1 64 72)" fill="#2a1f14" font-family="'Be Vietnam Pro', sans-serif" font-weight="800" font-style="italic">
+              <text x="34" y="32" font-size="23">HÀBU</text>
+              <text x="34" y="58" font-size="23">AIR</text>
+              <text x="34" y="84" font-size="23">CARGO</text>
+            </g>
+          </svg>
+
           <div class="h-card">
             <div class="h-card-top">
-              <span class="h-card-label">HÀBU AIR CARGO</span>
               <span class="h-card-route">✈ BUSAN - HANOI</span>
             </div>
             <div class="h-card-panel">
               <div>
                 <div class="h-card-name">HÀBU ORDER</div>
                 <div class="h-card-sub">Uy tín - Chính hãng - Chu đáo</div>
-                <div class="h-card-phones">📞 <a href="https://zalo.me/0383774099" target="_blank" rel="noopener noreferrer" title="Chat Zalo 0383 774 099">0383 774 099</a> • <a href="https://zalo.me/0973726066" target="_blank" rel="noopener noreferrer" title="Chat Zalo 0973 726 066">0973 726 066</a></div>
+                <div class="h-card-phones">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+                  <a href="https://zalo.me/0383774099" target="_blank" rel="noopener noreferrer" title="Chat Zalo 0383 774 099">0383 774 099</a> • <a href="https://zalo.me/0973726066" target="_blank" rel="noopener noreferrer" title="Chat Zalo 0973 726 066">0973 726 066</a>
+                </div>
               </div>
               <img class="h-card-logo" src="logo-color.webp" alt="" aria-hidden="true" width="360" height="308" />
             </div>
@@ -588,20 +576,22 @@
 
         <nav class="hp h-links" aria-label="Lối tắt">
           <button type="button" class="h-link force-clickable" onclick="toggleFloatingAiChat()">
-            <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v4"/><circle cx="16" cy="3.2" r="1.4" fill="#fff"/><rect x="6" y="8" width="20" height="15" rx="7.5"/><circle cx="12" cy="15.5" r="1.8" fill="#fff"/><circle cx="20" cy="15.5" r="1.8" fill="#fff"/><path d="M13 19.5c1.8 1.2 4.2 1.2 6 0"/><path d="M6 13.5H3.5v5H6M26 13.5h2.5v5H26"/><path d="M11 23l-1.5 4.5M21 23l1.5 4.5"/></svg>
-            <span>Hỏi đáp &amp; Tư vấn AI-&gt;</span>
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4.5v3.5"/><circle cx="16" cy="3.6" r="1.3"/><rect x="6.5" y="8" width="19" height="14" rx="6"/><circle cx="12.5" cy="14.5" r="1.6"/><circle cx="19.5" cy="14.5" r="1.6"/><path d="M13 18.5c1.8 1.1 4.2 1.1 6 0"/><path d="M6.5 12.5H4v5h2.5M25.5 12.5H28v5h-2.5"/><path d="M11.5 22l-1 4.5M20.5 22l1 4.5"/></svg>
+            <span>Hỏi đáp &amp; Tư vấn AI →</span>
           </button>
           <button type="button" class="h-link" onclick="switchPageView('catalog', { filterType: 'sale' })">
-            <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h18l-1.4 18H8.4L7 10z"/><path d="M11.5 13V9a4.5 4.5 0 0 1 9 0v4"/></svg>
-            <span>Săn Sale ngay-&gt;</span>
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.5h18l-1.3 17.5H8.3L7 10.5z"/><path d="M11.5 13.5V9.5a4.5 4.5 0 0 1 9 0v4"/></svg>
+            <span>Săn Sale ngay →</span>
           </button>
           <button type="button" class="h-link" onclick="switchPageView('lens')">
-            <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5a2.5 2.5 0 0 1 2.5-2.5h4l2-3h7l2 3h4a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 4 24.5z" fill="rgba(255,255,255,.95)"/><circle cx="16" cy="17.5" r="5" fill="#6aa6dc" stroke="#6aa6dc"/><circle cx="16" cy="17.5" r="3" fill="#fff" stroke="#fff"/></svg>
-            <span>Gửi ảnh báo giá-&gt;</span>
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5A2.5 2.5 0 0 1 7 9h3.5l2-3h7l2 3H25a2.5 2.5 0 0 1 2.5 2.5v12.5A2.5 2.5 0 0 1 25 26.5H7A2.5 2.5 0 0 1 4.5 24z"/><circle cx="16" cy="17.5" r="5"/><circle cx="23.5" cy="12.5" r=".6" fill="currentColor"/></svg>
+            <span>Gửi ảnh báo giá →</span>
           </button>
         </nav>
 
-        <p class="hp h-bottom">HàBu Order mua hộ trực tiếp từ Olive Young, Musinsa, Coupang, KREAM... Tự động quy đổi trọn gói giá về <span class="h-break">tay và ship thẳng đường Air chỉ <span style="white-space:nowrap">3-5 ngày.</span></span></p>
+        <p class="hp h-bottom">HàBu Order mua hộ trực tiếp từ Olive Young, Musinsa, Coupang, KREAM...<span class="h-break"> Tự động quy đổi tỷ giá và ship thẳng đường Air chỉ <span style="white-space:nowrap">3-5 ngày.</span></span></p>
+
+        <svg class="hp h-spark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0c1.2 9.5 5.6 16 20 20-14.4 4-18.8 10.5-20 20-1.2-9.5-5.6-16-20-20 14.4-4 18.8-10.5 20-20z"/></svg>
       </div>
     </section>
 
@@ -951,6 +941,98 @@
     </form>
   </main>
 
+  <!-- ================= VIEW: CHÍNH SÁCH & ĐIỀU KHOẢN ================= -->
+  <main id="view-policy" class="page-view flex-1 max-w-3xl mx-auto px-6 py-10 w-full">
+    <div class="pb-5 mb-8 border-b border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">Khách iu vui lòng đọc kĩ giúp HàBu nha</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">Chính sách &amp; Điều khoản</h2>
+      </div>
+      <button type="button" onclick="switchPageView('intro')" class="text-xs font-bold text-slate-500 hover:text-sky-700 cursor-pointer self-start sm:self-auto">← Về Giới Thiệu</button>
+    </div>
+
+    <nav class="flex flex-wrap gap-2 mb-8 text-[11px] font-bold" aria-label="Mục lục chính sách">
+      <a href="#pol-giao" data-pol-jump class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 hover:bg-sky-100">Giao hàng</a>
+      <a href="#pol-tt" data-pol-jump class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 hover:bg-sky-100">Thanh toán</a>
+      <a href="#pol-doi" data-pol-jump class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 hover:bg-sky-100">Đổi trả &amp; hoàn tiền</a>
+      <a href="#pol-gia" data-pol-jump class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 hover:bg-sky-100">Giá &amp; cân nặng</a>
+      <a href="#pol-huy" data-pol-jump class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 hover:bg-sky-100">Hết hàng &amp; hủy đơn</a>
+      <a href="#pol-cam" data-pol-jump class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 hover:bg-sky-100">Hàng không nhận</a>
+      <a href="#pol-bm" data-pol-jump class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 hover:bg-sky-100">Bảo mật</a>
+    </nav>
+
+    <div class="space-y-9 text-[13px] sm:text-sm text-slate-600 leading-relaxed">
+      <section id="pol-giao" class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">1. Thời gian giao hàng</h3>
+        <ul class="list-disc pl-5 space-y-1.5 pt-3">
+          <li>Tất cả sản phẩm tại HàBu Order là <b class="text-slate-900">hàng order</b> từ Hàn Quốc, mua trực tiếp trên Olive Young, Musinsa, Coupang, KREAM… rồi bay thẳng <b class="text-slate-900">Gimhae (Busan) ✈ Nội Bài (Hà Nội)</b>.</li>
+          <li>Thời gian hàng về khoảng <b class="text-slate-900">3 – 5 ngày làm việc</b>, tính từ khi HàBu đặt hàng thành công trên web Hàn. Nội thành Hà Nội nhận trong ngày sau khi thông quan, tỉnh khác thêm 1 – 2 ngày chuyển phát.</li>
+          <li>Vào mùa sale lớn, dịp lễ Tết, khi sàn Hàn giao chậm hoặc hải quan kiểm tra, hàng có thể về chậm hơn vài ngày. Nếu có thay đổi, HàBu sẽ báo cho khách iu qua Zalo.</li>
+        </ul>
+      </section>
+
+      <section id="pol-tt" class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">2. Thanh toán</h3>
+        <ul class="list-disc pl-5 space-y-1.5 pt-3">
+          <li>Thanh toán <b class="text-slate-900">100% giá trị đơn hàng</b> bằng chuyển khoản trước khi HàBu đặt hàng.</li>
+          <li>HàBu <b class="text-slate-900">không nhận đặt cọc</b> và <b class="text-slate-900">không giao hàng thu tiền (COD)</b>.</li>
+          <li>Đơn chỉ được xác nhận sau khi HàBu nhận đủ tiền. Ghi đúng mã đơn (ORD-…) ở nội dung chuyển khoản giúp HàBu đối soát nhanh hơn.</li>
+        </ul>
+      </section>
+
+      <section id="pol-doi" class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">3. Đổi trả &amp; hoàn tiền</h3>
+        <p class="pt-3">HàBu <b class="text-slate-900">chỉ nhận đổi / trả / hoàn tiền khi lỗi đến từ HàBu hoặc từ sản phẩm</b>, gồm:</p>
+        <ul class="list-disc pl-5 space-y-1.5 pt-2">
+          <li>Giao sai sản phẩm, sai mẫu, sai màu, sai size so với đơn khách iu đã đặt.</li>
+          <li>Giao thiếu sản phẩm.</li>
+          <li>Sản phẩm bị lỗi, hư hỏng, bể vỡ khi nhận hàng.</li>
+        </ul>
+        <p class="pt-3">HàBu <b class="text-slate-900">không nhận đổi trả vì lý do cá nhân</b> của khách, ví dụ: không còn thích, đổi ý, chọn nhầm mẫu / size, không hợp da hay không vừa người.</p>
+        <p class="pt-3">Để được hỗ trợ nhanh, khách iu vui lòng <b class="text-slate-900">quay video lúc mở hàng</b> và liên hệ HàBu trong vòng <b class="text-slate-900">48 giờ</b> kể từ khi nhận, giữ nguyên hộp và tem sản phẩm.</p>
+      </section>
+
+      <section id="pol-gia" class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">4. Giá &amp; cân nặng</h3>
+        <ul class="list-disc pl-5 space-y-1.5 pt-3">
+          <li><b class="text-slate-900">Giá về tay = Giá web Hàn × tỷ giá + Công mua + Cước bay.</b> Tỷ giá hiện tại <b class="text-slate-900" data-pol="rate"></b>; công mua <b class="text-slate-900" data-pol="feeUnder"></b>/món dưới 1kg, <b class="text-slate-900" data-pol="feeOver"></b>/món từ 1kg; cước bay <b class="text-slate-900" data-pol="ship"></b>/kg, làm tròn lên nấc 0,5kg.</li>
+          <li>Cân nặng trên web là <b class="text-slate-900">ước tính</b>. HàBu cân thực tế bằng cân điện tử tại kho Busan; nếu chênh lệch, HàBu báo lại khách trước khi thu thêm hoặc hoàn lại phần chênh.</li>
+          <li>Giá web Hàn có thể đổi theo chương trình sale của sàn. Giá chốt là giá HàBu báo lại khi xác nhận đơn.</li>
+        </ul>
+      </section>
+
+      <section id="pol-huy" class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">5. Hết hàng &amp; hủy đơn</h3>
+        <ul class="list-disc pl-5 space-y-1.5 pt-3">
+          <li>Nếu sàn Hàn hết hàng hoặc hủy món khách đã đặt, HàBu báo khách và <b class="text-slate-900">hoàn 100% tiền món đó</b>, hoặc đổi sang mẫu khác nếu khách đồng ý.</li>
+          <li>Khách chỉ hủy được đơn khi HàBu <b class="text-slate-900">chưa đặt hàng</b> trên web Hàn. Đơn đã đặt thì không hủy được.</li>
+        </ul>
+      </section>
+
+      <section id="pol-cam" class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">6. Hàng không nhận vận chuyển</h3>
+        <ul class="list-disc pl-5 space-y-1.5 pt-3">
+          <li>HàBu không nhận hàng thuộc danh mục <b class="text-slate-900">cấm hoặc hạn chế</b> theo quy định hải quan Việt Nam và quy định của hãng hàng không.</li>
+          <li>Hàng dễ cháy nổ, pin rời, hàng giả / nhái thương hiệu, thuốc cần kê đơn… HàBu sẽ từ chối mua hộ. Khách iu chưa chắc món nào thì nhắn Zalo hỏi HàBu trước khi đặt nhé.</li>
+        </ul>
+      </section>
+
+      <section id="pol-bm" class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">7. Bảo mật thông tin</h3>
+        <ul class="list-disc pl-5 space-y-1.5 pt-3">
+          <li>Họ tên, số điện thoại, địa chỉ khách iu gửi khi đặt hàng chỉ dùng để <b class="text-slate-900">xác nhận đơn, giao hàng và hỗ trợ sau mua</b>.</li>
+          <li>HàBu không bán hay chia sẻ thông tin khách cho bên khác, ngoài đơn vị vận chuyển cần địa chỉ để giao hàng.</li>
+        </ul>
+      </section>
+
+      <section class="scroll-mt-28">
+        <h3 class="text-lg font-black text-slate-900 pb-2 border-b border-slate-200">8. Liên hệ</h3>
+        <p class="pt-3">Zalo <a href="https://zalo.me/0383774099" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">0383 774 099</a> · <a href="https://zalo.me/0973726066" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">0973 726 066</a> · Facebook <a href="https://www.facebook.com/profile.php?id=61577854719150" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">HàBu Order</a> · Email <a href="mailto:anhemhabu@gmail.com" class="font-bold text-sky-700 hover:underline">anhemhabu@gmail.com</a></p>
+        <p class="pt-2 text-[12px] text-slate-400">Khi đặt hàng tại HàBu Order, khách iu đồng ý với các chính sách trên.</p>
+      </section>
+    </div>
+  </main>
+
   <!-- ================= VIEW 5: TRANG QUẢN TRỊ ADMIN ================= -->
   <main id="view-admin" class="page-view flex-1 max-w-4xl mx-auto px-6 py-10 w-full">
     <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200">
@@ -1073,6 +1155,9 @@
         <a href="https://www.facebook.com/profile.php?id=61577854719150" target="_blank" class="block p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-slate-300">
           Facebook HàBu Order →
         </a>
+        <button type="button" onclick="switchPageView('policy')" class="block w-full text-left p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-slate-300 cursor-pointer">
+          Chính sách &amp; Điều khoản →
+        </button>
       </div>
     </div>
 
@@ -1164,7 +1249,7 @@
         type="button"
         onclick="toggleFloatingAiChat()"
         aria-label="Hỏi Đáp & AI Tư Vấn"
-        class="force-clickable bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white font-black text-xs px-3 sm:px-4 py-3 rounded-full shadow-2xl border-2 border-amber-300 flex items-center gap-2 transition hover:scale-105"
+        class="force-clickable bg-white hover:bg-sky-50 text-[#1b2a4f] font-bold text-xs px-3 sm:px-4 py-3 rounded-full shadow-xl border-2 border-[#1b2a4f] flex items-center gap-2 transition hover:scale-105"
       >
         <span class="text-base">🤖</span>
         <span class="hidden sm:inline">Hỏi Đáp &amp; AI Tư Vấn</span>
@@ -1440,8 +1525,10 @@
       let krw = parseKrw(item.krw);
       if (krw > PRICING.MAX_SANE_KRW) krw = 25000;   // chống cào nhầm mã số thành giá tiền tỷ
       if (!krw) krw = 20000;
+      // Giá trước sale: chỉ dùng giá thật lấy từ sàn. Bản cũ tự bịa "giá gốc = giá × 1,2" khi không cào được
+      // → những giá đó (đúng bằng giá × 1,2) bị coi là chưa có, trừ khi đã lấy lại từ sàn (priceAt).
       let oldKrw = parseKrw(item.oldKrw);
-      if (!oldKrw || oldKrw > PRICING.MAX_SANE_KRW) oldKrw = Math.round(krw * 1.2);
+      if (!oldKrw || oldKrw > PRICING.MAX_SANE_KRW || oldKrw <= krw || (!item.priceAt && !item.exact && oldKrw === Math.round(krw * 1.2))) oldKrw = 0;
       const wInfo = estimateSmartWeight(item.title, `${item.category || ''} ${item.subCategory || ''}`, item.estKg);
       const hasId = item.id !== undefined && item.id !== null && String(item.id).trim() !== '';
 
@@ -1751,8 +1838,10 @@
     // Phiên bản cách đọc: bản 2 đọc thẳng dữ liệu gốc của Olive Young → hàng đã lấy bằng bản cũ sẽ được lấy lại 1 lần
     // bản 3: lấy thêm tên gốc tiếng Hàn + tên hãng tiếng Anh (để AI dịch tên chuẩn)
     const INFO_VERSION = 4;
-    // bản 4: Hút Sale đọc được size/màu của Nike, Musinsa, Crocs… → các sàn đó lấy lại 1 lần; Olive Young đủ từ bản 3
-    const infoVersionFor = link => (/oliveyoung/.test(String(link || '')) ? 3 : INFO_VERSION);
+    // bản 4: Hút Sale đọc được size/màu của Nike, Musinsa, Crocs… → các sàn đó lấy lại 1 lần
+    // Olive Young bản 5 (28/11/2026): lấy thêm giá & giá trước sale thật → mọi món Olive Young hiện lại trong ô 🔄 để lấy 1 lần
+    const OY_INFO_VERSION = 5;
+    const infoVersionFor = link => (/oliveyoung/.test(String(link || '')) ? OY_INFO_VERSION : INFO_VERSION);
     // Olive Young: phải đọc được dữ liệu gốc (exact) mới tính là xong – đọc kiểu đoán giao diện thì hay sót phân loại → lấy lại
     const infoDone = p => !!(p.infoAt && (Number(p.infoV) || 1) >= infoVersionFor(p.link) && (p.exact || !/oliveyoung/.test(String(p.link || ''))));
     // Tên bị bản cũ đọc nhầm (lấy phải chữ của nút "Chia sẻ"/"Nhận coupon"...)
@@ -1780,6 +1869,14 @@
             if (u.category) p.category = String(u.category).slice(0, 40);
           }
           if (u.volume) p.volume = String(u.volume).slice(0, 80);
+          const newKrw = parseKrw(u.krw);
+          if (u.exact && newKrw > 0 && newKrw <= PRICING.MAX_SANE_KRW) {
+            const newOld = parseKrw(u.oldKrw);
+            p.krw = newKrw;
+            p.oldKrw = newOld > newKrw && newOld <= PRICING.MAX_SANE_KRW ? newOld : 0;
+            p.isSale = p.oldKrw > 0;
+            p.priceAt = Date.now();
+          }
           if (u._habu === 'info') { p.infoAt = Date.now(); p.infoV = Number(u.infoV) || 1; }
         });
         opts ? stat.withOpt++ : stat.noOpt++;
@@ -2266,7 +2363,7 @@
             <div class="flex items-baseline justify-between">
               <div>
                 ${multi
-                  ? `<div class="text-[10px] text-slate-400">${range.min === range.max ? 'Giá về tay' : 'Từ'}</div><div class="text-base font-black text-rose-600">${formatVND(range.min)}</div>`
+                  ? `<div class="text-[10px] text-slate-400">${range.min === range.max ? 'Giá về tay' : 'Từ'}${range.oldMin ? ` <span class="line-through">${formatVND(range.oldMin)}</span>` : ''}</div><div class="text-base font-black text-rose-600">${formatVND(range.min)}</div>`
                   : `${calc.oldAllInVND > calc.allInVND ? `<div class="text-[10px] text-slate-400 line-through">${formatVND(calc.oldAllInVND)}</div>` : ''}
                 <div class="text-base font-black text-rose-600">${formatVND(calc.allInVND)}</div>`}
               </div>
@@ -2355,6 +2452,7 @@
       { label: 'Thời gian hàng về Việt Nam', sub: 'Bay thẳng Busan → Hà Nội 3-5 ngày', icon: '✈️', keys: 'bao lau may ngay thoi gian van chuyen ship ve viet nam lich bay giao hang', run: () => openAiChatWith('Đặt hàng thì bao lâu hàng về đến Việt Nam?') },
       { label: 'Chọn size giày / quần áo', sub: 'Hướng dẫn size Hàn Quốc', icon: '📏', keys: 'size co giay ao quan chon size bang size mm', run: () => openAiChatWith('Cách chọn size giày và quần áo?') },
       { label: 'Quà biếu cho bố mẹ', sub: 'Gợi ý sâm, dưỡng da, sức khỏe', icon: '🎁', keys: 'qua bieu qua tang bo me ong ba suc khoe sam', run: () => openAiChatWith('Gợi ý quà tặng sức khỏe cho bố mẹ?') },
+      { label: 'Chính sách & Điều khoản', sub: 'Giao hàng, thanh toán, đổi trả, hủy đơn', icon: '📄', keys: 'chinh sach dieu khoan doi tra hoan tien coc cod thanh toan huy don bao mat hang cam', run: () => switchPageView('policy') },
       { label: 'Chat Zalo với shop', sub: '0383 774 099 • 0973 726 066', icon: '💬', keys: 'zalo lien he chat shop hotline so dien thoai sdt goi', run: () => window.open(ZALO_LINK, '_blank', 'noopener') },
       { label: 'Fanpage Facebook HàBu Order', sub: 'Nhắn tin qua Facebook / Messenger', icon: '📘', keys: 'facebook fanpage fb messenger mess', run: () => window.open('https://www.facebook.com/profile.php?id=61577854719150', '_blank', 'noopener') }
     ];
@@ -2697,7 +2795,7 @@
       }
 
       document.querySelectorAll('.nav-nike-link').forEach(el => el.classList.remove('active-nav'));
-      const navId = viewName === 'intro' ? 'navBtn-intro' : viewName === 'catalog' ? NAV_FOR_FILTER[currentCatalogFilter.type] : null;
+      const navId = viewName === 'intro' ? 'navBtn-intro' : viewName === 'policy' ? 'navBtn-policy' : viewName === 'catalog' ? NAV_FOR_FILTER[currentCatalogFilter.type] : null;
       const activeBtn = navId && document.getElementById(navId);
       if (activeBtn) activeBtn.classList.add('active-nav');
 
@@ -2766,6 +2864,11 @@
 
     function hasOptions(p) { return !!(p && p.options && p.options.items && p.options.items.length); }
     function optionPrice(p, it) { return (it && it.krw) || p.krw; }
+    function optionOldPrice(p, it) {
+      if (!it) return p.oldKrw || 0;
+      if (it.old) return it.old;
+      return (!it.krw || it.krw === p.krw) ? (p.oldKrw || 0) : 0;
+    }
     function optionLabel(p, it) { return p.options.groups.map((g, i) => `${g}: ${it.v[i]}`).join(', '); }
     function uniqueValues(items, idx) { const s = []; items.forEach(it => { if (!s.includes(it.v[idx])) s.push(it.v[idx]); }); return s; }
 
@@ -2773,8 +2876,11 @@
     function optionPriceRange(p, items) {
       const list = (items || p.options.items).filter(it => !it.out);
       const use = list.length ? list : (items || p.options.items);
-      const prices = use.map(it => calcItemPrice(optionPrice(p, it), p.estKg).allInVND);
-      return { min: Math.min(...prices), max: Math.max(...prices) };
+      const calcs = use.map(it => calcItemPrice(optionPrice(p, it), p.estKg, optionOldPrice(p, it)));
+      const prices = calcs.map(c => c.allInVND);
+      const min = Math.min(...prices);
+      const cheapest = calcs.find(c => c.allInVND === min);
+      return { min, max: Math.max(...prices), oldMin: cheapest && cheapest.oldAllInVND > min ? cheapest.oldAllInVND : 0 };
     }
 
     function optionsSummary(p) {
@@ -2823,7 +2929,7 @@
           </div>`;
       }
       const krw = it ? optionPrice(p, it) : p.krw;
-      const old = it ? (it.old || 0) : p.oldKrw;
+      const old = optionOldPrice(p, it);
       const calc = calcItemPrice(krw, p.estKg, old);
       return `
         ${it ? `<div class="flex justify-between items-center"><span class="text-slate-500">Đã chọn:</span><span class="font-black text-sky-700 text-right">${escapeHtml(it.v.join(' / '))}</span></div>` : ''}
@@ -3049,7 +3155,7 @@
 
       const hasRating = item.rating && !isNaN(parseFloat(item.rating));
       const summaryText = item.summary || item.benefit || 'Sản phẩm nội địa Hàn Quốc chính hãng, được tuyển chọn kỹ lưỡng theo đánh giá và xu hướng tiêu dùng tại Hàn.';
-      const link = safeUrl(item.link);
+      const link = isAdminLoggedIn ? safeUrl(item.link) : '';   // link sàn Hàn chỉ hiện cho admin
       const multi = hasOptions(item);
       modalVariant = { id: String(item.id), sel: [null, null] };
       // Chỉ có 1 lựa chọn ở nhóm nào thì chọn sẵn luôn
@@ -3203,6 +3309,14 @@
 - <em>Giày Hàn</em> tính theo <strong>mm</strong> (VD: 250 ≈ chân dài 25cm). Bạn đo chiều dài bàn chân rồi ghi size mm vào ô <strong>Phân loại / Size</strong>.<br/>
 - <em>Quần áo</em> (Musinsa...) thường ghi S/M/L hoặc 95/100/105 — bạn gửi chiều cao, cân nặng để shop đối chiếu bảng size của hãng.<br/>
 👉 Nhắn <strong>Zalo</strong> kèm link sản phẩm để shop kiểm tra bảng size trước khi mua nhé!`;
+      }
+
+      if (has('đổi trả', 'hoàn tiền', 'đổi hàng', 'trả hàng', 'cọc', 'cod', 'chính sách', 'điều khoản', 'hủy đơn', 'huỷ đơn')) {
+        return `📄 <strong>Chính sách HàBu Order:</strong><br/>
+- Thanh toán <strong>100% bằng chuyển khoản</strong> trước khi HàBu đặt hàng, không nhận cọc, không ship COD.<br/>
+- Chỉ đổi / trả khi lỗi từ HàBu hoặc sản phẩm (giao sai, thiếu, hàng lỗi, bể vỡ), không nhận đổi trả vì lý do cá nhân. Nhớ quay video mở hàng và báo trong 48 giờ.<br/>
+- Sàn Hàn hết hàng thì HàBu hoàn 100% tiền món đó.<br/>
+<button type="button" onclick="switchPageView('policy')" class="underline font-bold text-sky-700">Xem đầy đủ chính sách →</button>`;
       }
 
       if (has('đặt hàng', 'cách đặt', 'mua hộ', 'order', 'đặt mua')) {
@@ -4463,43 +4577,29 @@ Sau đó điền tên, SĐT, địa chỉ và bấm <strong>Gửi đơn</strong>
       });
     })();
 
-    // ---------- 15. BANNER ĐẦU TRANG: TUYẾT RƠI & VIDEO NỀN ----------
-    function initHeroBanner() {
-      const hero = document.getElementById('habuHero');
-      if (!hero) return;
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const video = document.getElementById('heroSkyVideo');
+    // ---------- 15. BANNER ĐẦU TRANG ----------
+    // Banner mới chỉ dùng CSS (đường bay nét đứt, máy bay, ngôi sao). Giữ hàm để initApp gọi như cũ.
+    function initHeroBanner() {}
 
-      // Tuyết rơi: bông tuyết 3D + chấm tuyết nhỏ, rơi chậm với tốc độ & độ lắc khác nhau
-      const snow = document.getElementById('heroSnow');
-      if (snow && !reduceMotion) {
-        const count = window.innerWidth < 768 ? 16 : 30;
-        const rand = (a, b) => a + Math.random() * (b - a);
-        let html = '';
-        for (let i = 0; i < count; i++) {
-          const useImage = i % 3 === 0;
-          const size = useImage ? rand(14, 28) : rand(4, 9);
-          const fall = rand(9, 18);
-          const sway = rand(2.5, 5);
-          html += `<div class="snow-flake" style="left:${rand(0, 100).toFixed(1)}%;width:${size.toFixed(0)}px;opacity:${rand(.55, .95).toFixed(2)};animation-duration:${fall.toFixed(1)}s;animation-delay:-${rand(0, fall).toFixed(1)}s">` +
-            `<span style="animation-duration:${sway.toFixed(1)}s">` +
-            (useImage ? '<img src="snowflake.webp" alt="">' : `<i class="snow-dot" style="display:block;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px"></i>`) +
-            '</span></div>';
-        }
-        snow.innerHTML = html;
-      }
-
-      // Video mây: chỉ chạy khi banner đang hiện trên màn hình (đỡ tốn pin điện thoại)
-      if (!video) return;
-      if (reduceMotion) { video.removeAttribute('autoplay'); video.pause(); return; }
-      const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(entries => {
-          entries.forEach(en => { if (en.isIntersecting && !document.hidden) tryPlay(); else video.pause(); });
-        }, { threshold: 0.05 }).observe(hero);
-      }
-      document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+    // ---------- 15b. TRANG CHÍNH SÁCH ----------
+    // Số tiền trong chính sách lấy từ PRICING để đổi giá 1 chỗ là cả web khớp
+    function fillPolicyNumbers() {
+      const vals = {
+        rate: `${PRICING.EXCHANGE_RATE} VND / 1₩`,
+        feeUnder: formatVND(PRICING.FEE_UNDER_1KG),
+        feeOver: formatVND(PRICING.FEE_FROM_1KG),
+        ship: formatVND(PRICING.SHIP_PER_KG)
+      };
+      document.querySelectorAll('[data-pol]').forEach(el => { el.textContent = vals[el.dataset.pol] || ''; });
     }
+    // Mục lục: cuộn tới mục, không đổi #trang trên thanh địa chỉ
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('[data-pol-jump]');
+      if (!a) return;
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     // ---------- 16. KHỞI CHẠY ----------
     function initApp() {
@@ -4517,10 +4617,12 @@ Sau đó điền tên, SĐT, địa chỉ và bấm <strong>Gửi đơn</strong>
       const habuImport = (location.hash.match(/^#habu-import=(.+)$/) || [])[1];
       if (habuImport) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
       const initialView = location.hash.replace('#', '');
-      if (['catalog', 'lens', 'order'].includes(initialView)) {
+      const directViews = ['catalog', 'lens', 'order', 'policy'];
+      if (directViews.includes(initialView)) {
         switchPageView(initialView, null, { fromHistory: true });
       }
-      try { history.replaceState({ view: ['catalog', 'lens', 'order'].includes(initialView) ? initialView : 'intro', filter: currentCatalogFilter }, ''); } catch (e) {}
+      try { history.replaceState({ view: directViews.includes(initialView) ? initialView : 'intro', filter: currentCatalogFilter }, ''); } catch (e) {}
+      fillPolicyNumbers();
 
       const loading = loadProducts();
       if (habuImport) Promise.resolve(loading).then(() => receiveHabuImport(habuImport));
