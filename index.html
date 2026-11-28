@@ -168,7 +168,6 @@
       font: italic 400 3.6cqw/1.2 'Be Vietnam Pro', sans-serif; color: #15244d; letter-spacing: -.01em;
     }
     .h-script b { font-weight: 400; color: #b67a37; }
-    .h-plane { left: 48.6%; top: 35.2%; width: 2.4%; z-index: 1; color: #8eaed0; transform: rotate(8deg); }
     .h-pack { left: 35.2%; top: 49%; width: 29.8%; z-index: 3; }
     .h-box {
       position: absolute; left: 1.2%; top: -40%; width: 34%; z-index: 4; display: block;
@@ -214,8 +213,6 @@
     .h-bottom .h-break { display: block; }
     .h-spark { left: 91.2%; top: 83%; width: 3.6%; z-index: 1; color: #fff; filter: drop-shadow(0 0 .6cqw rgba(255, 255, 255, .9)); animation: hbTwinkle 3.2s ease-in-out infinite; }
     @keyframes hbTwinkle { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.05); } }
-    .h-fly { animation: hbFly 5.5s ease-in-out infinite; }
-    @keyframes hbFly { 0%, 100% { transform: translate(0, 0) rotate(8deg); } 50% { transform: translate(.6cqw, -.45cqw) rotate(4deg); } }
     .h-path-anim { animation: hbDash 30s linear infinite; }
     @keyframes hbDash { to { stroke-dashoffset: -400; } }
 
@@ -228,7 +225,6 @@
       .h-art-fade { display: none; }
       .h-title { order: 1; font-size: clamp(38px, 11.2vw, 64px); margin-top: 6px; }
       .h-pill { order: 2; margin-top: 12px; padding: 7px 18px; font-size: clamp(13px, 3.5vw, 15px); }
-      .h-plane { display: none; }
       .h-script { order: 3; width: 100%; margin-top: 22px; text-align: center; font-size: clamp(27px, 7.6vw, 40px); }
       .h-script .h-br { display: none; }
       .h-pack { order: 4; width: min(400px, 92vw); margin-top: 64px; }
@@ -245,7 +241,7 @@
       .h-spark { position: absolute !important; left: auto !important; right: 6% !important; top: 30% !important; width: 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .h-spark, .h-fly, .h-path-anim { animation: none; }
+      .h-spark, .h-path-anim { animation: none; }
     }
 
     /* =================== Ô CHỌN PHÂN LOẠI =================== */
@@ -507,10 +503,17 @@
       <div class="hero-stage">
         <svg class="h-paths" viewBox="0 0 1376 768" fill="none" aria-hidden="true">
           <g stroke="#9db8d6" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round" opacity=".85">
-            <path class="h-path-anim" d="M352 210 C 470 226, 580 262, 668 286"/>
-            <path class="h-path-anim" d="M728 300 C 880 336, 1150 318, 1214 178 C 1248 104, 1090 44, 958 -6"/>
+            <!-- 1 đường bay liền mạch: từ hình Busan – Hà Nội → vòng sang phải → bay lên trời -->
+            <path id="hbRoute" class="h-path-anim" d="M352 210 C 470 226, 580 262, 700 292 C 880 336, 1150 318, 1214 178 C 1248 104, 1090 44, 958 -6"/>
             <path class="h-path-anim" d="M-10 546 C 140 604, 330 606, 486 562"/>
-            <path class="h-path-anim" d="M742 372 C 808 334, 872 312, 930 300"/>
+          </g>
+          <!-- Máy bay nằm ngang, bay dọc theo đường nét đứt (mũi luôn hướng theo đường bay) -->
+          <g id="hbPlane" fill="#8eaed0">
+            <animateMotion dur="16s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".35 0 .65 1"><mpath href="#hbRoute"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="16s" repeatCount="indefinite"/>
+            <g transform="rotate(90) scale(1.55) translate(-12 -12)">
+              <path d="M21.5 15.2v-1.7l-8.1-5.1V3.6c0-.8-.6-1.6-1.4-1.6s-1.4.8-1.4 1.6v4.8L2.5 13.5v1.7l8.1-2.5v4.8l-2.1 1.6v1.3l3.5-1 3.5 1v-1.3l-2.1-1.6v-4.8z"/>
+            </g>
           </g>
         </svg>
         <div class="hp h-art" role="img" aria-label="Cầu Gwangan Busan và Khuê Văn Các Hà Nội"></div>
@@ -518,8 +521,6 @@
 
         <h1 class="hp h-title">HÀBU ORDER</h1>
         <div class="hp h-pill">✈ Gimhae (PUS) → Nội Bài (HAN)</div>
-
-        <svg class="hp h-plane h-fly" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.2v-1.7l-8.1-5.1V3.6c0-.8-.6-1.6-1.4-1.6s-1.4.8-1.4 1.6v4.8L2.5 13.5v1.7l8.1-2.5v4.8l-2.1 1.6v1.3l3.5-1 3.5 1v-1.3l-2.1-1.6v-4.8z"/></svg>
 
         <p class="hp h-script">Order &amp; Vận<br class="h-br"/> chuyển hàng Hàn<br/> <b>về tận tay Bạn</b></p>
 
@@ -4578,8 +4579,12 @@ Sau đó điền tên, SĐT, địa chỉ và bấm <strong>Gửi đơn</strong>
     })();
 
     // ---------- 15. BANNER ĐẦU TRANG ----------
-    // Banner mới chỉ dùng CSS (đường bay nét đứt, máy bay, ngôi sao). Giữ hàm để initApp gọi như cũ.
-    function initHeroBanner() {}
+    // Máy bay chạy bằng animateMotion trong SVG. Người dùng chọn "giảm chuyển động" → máy bay đứng yên giữa đường bay.
+    function initHeroBanner() {
+      const svg = document.querySelector('#habuHero .h-paths');
+      if (!svg || !window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try { svg.pauseAnimations(); svg.setCurrentTime(6); } catch (e) {}
+    }
 
     // ---------- 15b. TRANG CHÍNH SÁCH ----------
     // Số tiền trong chính sách lấy từ PRICING để đổi giá 1 chỗ là cả web khớp
