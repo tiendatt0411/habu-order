@@ -95,6 +95,11 @@
       visibility: visible;
       transform: translateY(0);
     }
+    .mega-menu { max-height: 75vh; overflow-y: auto; }
+    .mega-menu .mm-link { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 5px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #334155; cursor: pointer; }
+    .mega-menu .mm-link:hover, .browse-sheet .mm-link:hover { background: #f0f9ff; color: #0369a1; }
+    .mm-count { font-size: 10px; color: #94a3b8; font-weight: 600; }
+    .browse-sheet .mm-link { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #334155; }
     .page-view {
       display: none;
     }
@@ -381,31 +386,9 @@
           <button type="button" id="navBtn-brand" onclick="switchPageView('catalog', { filterType: 'all' })" class="nav-nike-link flex items-center gap-1">
             <span>Hãng</span>
           </button>
-          <div class="nike-dropdown absolute left-1/2 -translate-x-1/2 top-full w-56 bg-white rounded-2xl border border-sky-100 shadow-2xl p-2.5 space-y-1">
-            <button onclick="switchPageView('catalog', { filterType: 'brand', value: 'Medicube' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>🧬 Medicube</span>
-              <span class="text-[10px] text-slate-400">PDRN &amp; Pad</span>
-            </button>
-            <button onclick="switchPageView('catalog', { filterType: 'brand', value: 'Mediheal' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>💧 Mediheal</span>
-              <span class="text-[10px] text-slate-400">Mask &amp; Pad</span>
-            </button>
-            <button onclick="switchPageView('catalog', { filterType: 'brand', value: 'Laneige' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>🍓 Laneige</span>
-              <span class="text-[10px] text-slate-400">Mặt nạ ngủ môi</span>
-            </button>
-            <button onclick="switchPageView('catalog', { filterType: 'brand', value: 'Torriden' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>🧪 Torriden</span>
-              <span class="text-[10px] text-slate-400">Serum Cấp Ẩm</span>
-            </button>
-            <button onclick="switchPageView('catalog', { filterType: 'brand', value: 'Dr.G' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>🌿 Dr.G</span>
-              <span class="text-[10px] text-slate-400">Kem dưỡng mụn</span>
-            </button>
-            <button onclick="switchPageView('catalog', { filterType: 'brand', value: 'Nike' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>✔️ Nike / KREAM</span>
-              <span class="text-[10px] text-slate-400">Air Force / Jacket</span>
-            </button>
+          <!-- Menu hãng: tự lấy đủ các hãng từ tên sản phẩm đang có (renderNavMenus), thêm hãng mới là tự hiện -->
+          <div class="nike-dropdown mega-menu absolute left-1/2 -translate-x-1/2 top-full bg-white rounded-2xl border border-sky-100 shadow-2xl p-4" style="width:min(760px,94vw)">
+            <div id="navBrandMenu" class="text-xs text-slate-400 px-2 py-3">Đang tải danh sách hãng...</div>
           </div>
         </div>
 
@@ -413,24 +396,16 @@
           <button type="button" id="navBtn-category" onclick="switchPageView('catalog', { filterType: 'all' })" class="nav-nike-link flex items-center gap-1">
             <span>Loại sản phẩm</span>
           </button>
-          <div class="nike-dropdown absolute left-1/2 -translate-x-1/2 top-full w-60 bg-white rounded-2xl border border-sky-100 shadow-2xl p-2.5 space-y-1">
-            <button onclick="switchPageView('catalog', { filterType: 'category', value: 'Mỹ phẩm' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>💄 Mỹ phẩm &amp; Skincare</span>
-              <span class="text-[10px] text-slate-400">Olive Young</span>
-            </button>
-            <button onclick="switchPageView('catalog', { filterType: 'subCategory', value: 'Toner Pad' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>🧴 Toner Pad &amp; Serum</span>
-              <span class="text-[10px] text-slate-400">Dưỡng da</span>
-            </button>
-            <button onclick="switchPageView('catalog', { filterType: 'subCategory', value: 'Mặt nạ' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex justify-between transition cursor-pointer">
-              <span>🎭 Mặt nạ (Mask &amp; Lip)</span>
-              <span class="text-[10px] text-slate-400">Chăm sóc da</span>
-            </button>
-            <div class="border-t border-slate-100 my-1"></div>
-            <button onclick="switchPageView('catalog', { filterType: 'sale' })" class="w-full text-left px-3 py-2 rounded-xl text-xs font-black text-rose-600 hover:bg-rose-50 flex justify-between transition cursor-pointer">
-              <span>🔥 Toàn bộ hàng Sale</span>
-              <span class="text-[9px] bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded font-black">SALE</span>
-            </button>
+          <!-- Menu loại sản phẩm chia nhóm theo kiểu Olive Young, tự đếm theo hàng đang có (renderNavMenus) -->
+          <div class="nike-dropdown mega-menu absolute left-1/2 -translate-x-1/2 top-full bg-white rounded-2xl border border-sky-100 shadow-2xl p-4" style="width:min(860px,94vw)">
+            <div id="navCategoryMenu" class="text-xs text-slate-400 px-2 py-3">Đang tải loại sản phẩm...</div>
+            <div class="border-t border-slate-100 mt-3 pt-2 flex justify-between items-center">
+              <button onclick="switchPageView('catalog', { filterType: 'all' })" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700 cursor-pointer">Xem tất cả sản phẩm</button>
+              <button onclick="switchPageView('catalog', { filterType: 'sale' })" class="px-3 py-2 rounded-xl text-xs font-black text-rose-600 hover:bg-rose-50 flex gap-2 items-center cursor-pointer">
+                <span>🔥 Toàn bộ hàng Sale</span>
+                <span class="text-[9px] bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded font-black">SALE</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -484,6 +459,8 @@
     <nav class="lg:hidden max-w-7xl mx-auto flex gap-2 overflow-x-auto custom-scrollbar pb-2.5 text-[11px] font-bold" aria-label="Menu">
       <button type="button" onclick="switchPageView('intro')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">Giới thiệu</button>
       <button type="button" onclick="switchPageView('catalog', { filterType: 'all' })" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">Tất cả SP</button>
+      <button type="button" onclick="openBrowseSheet('brand')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">🏷️ Hãng</button>
+      <button type="button" onclick="openBrowseSheet('cat')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">🗂️ Loại sản phẩm</button>
       <button type="button" onclick="switchPageView('catalog', { filterType: 'sale' })" class="shrink-0 px-3 py-1.5 rounded-full bg-rose-50 text-rose-600">🔥 Sale</button>
       <button type="button" onclick="switchPageView('catalog', { filterType: 'mall', value: 'Olive Young' })" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">💄 Olive Young</button>
       <button type="button" onclick="switchPageView('catalog', { filterType: 'mall', value: 'KREAM' })" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">👟 KREAM</button>
@@ -762,6 +739,8 @@
       <button type="button" onclick="switchSmartCatalogFilter('coupang')" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0" data-filter="coupang">🚀 Coupang</button>
       <button type="button" onclick="switchSmartCatalogFilter('cosmetics_other')" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0" data-filter="cosmetics_other">✨ Sản Phẩm Khác</button>
     </div>
+    <!-- Mục con của nhóm loại sản phẩm đang xem (chỉ hiện khi lọc theo loại) -->
+    <div id="catalogSubChips" class="hidden flex items-center gap-2 overflow-x-auto -mt-3 pb-3 mb-6 custom-scrollbar text-xs font-bold"></div>
 
     <!-- KHU VỰC HIỂN THỊ SẢN PHẨM (LUÔN HIỂN THỊ) -->
     <div id="catalogProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
@@ -1642,6 +1621,7 @@
     }
 
     function renderAllProductViews() {
+      renderNavMenus();
       renderCatalogView();
       renderIntroTopProducts();
       const adminView = document.getElementById('view-admin');
@@ -2222,6 +2202,295 @@
       });
     }
 
+    // ---------- 6a. PHÂN LOẠI TỰ ĐỘNG: LOẠI SẢN PHẨM (kiểu Olive Young) & HÃNG ----------
+    // Không cần nhập tay: mỗi lần danh sách sản phẩm đổi (tải từ Sheet, hút hàng mới, AI dịch xong tên)
+    // web tự đọc tên sản phẩm → xếp vào nhóm / mục nhỏ, và tự gom đủ các hãng có trong kho vào menu "Hãng".
+    // Đọc theo thứ tự: tên tiếng Việt (AI dịch, loại sản phẩm đứng đầu tên) → phân loại lấy từ sàn → tên gốc tiếng Hàn.
+    // Muốn thêm mục: thêm 1 dòng { id, label, re } vào nhóm. "re" so trên chữ đã bỏ dấu, viết thường.
+    const CATALOG_TAXONOMY = [
+      { id: 'skincare', label: 'Chăm sóc da', icon: '💧', leaves: [
+        { id: 'toner', label: 'Toner / Nước hoa hồng', re: /nuoc hoa hong|\btoner\b(?! ?pad)|skin ?softener|토너(?! ?패드)|스킨(?!케어)/ },
+        { id: 'serum', label: 'Serum / Tinh chất / Ampoule', re: /\bserum\b|tinh chat|ampoule|ampule|essence|세럼|앰플|에센스/ },
+        { id: 'lotion', label: 'Sữa dưỡng / Lotion', re: /sua duong(?! the)|\blotion\b|emulsion|로션|에멀전/ },
+        { id: 'cream', label: 'Kem dưỡng', re: /kem duong(?! (?:the|tay|toc|moi))|gel duong|\bcream\b|크림/ },
+        { id: 'eye', label: 'Kem mắt', re: /kem mat|duong mat|eye ?cream|아이 ?크림/ },
+        { id: 'mist', label: 'Xịt khoáng / Dầu dưỡng da', re: /xit khoang|\bmist\b|face oil|dau duong da|미스트|페이스 ?오일/ },
+        { id: 'lip', label: 'Dưỡng môi / Mặt nạ môi', re: /mat na (?:ngu )?moi|duong moi|son duong|lip ?(?:sleeping|mask|balm|care|oil)|립 ?(?:슬리핑|마스크|밤|케어|오일)/ },
+        { id: 'other', label: 'Dưỡng da khác', re: null }
+      ] },
+      { id: 'mask', label: 'Mặt nạ & Pad', icon: '🎭', leaves: [
+        { id: 'sheet', label: 'Mặt nạ giấy', re: /mat na giay|mat na mieng|sheet ?mask|mask ?pack|시트 ?마스크|마스크 ?팩|마스크 ?시트/ },
+        { id: 'pad', label: 'Toner pad / Pad dưỡng', re: /toner ?pad|\bpads?\b|mieng pad|토너 ?패드|패드/ },
+        { id: 'washoff', label: 'Mặt nạ rửa / Mặt nạ ngủ', re: /mat na (?:rua|ngu|dat set|dat|bun)|wash ?off|clay ?mask|sleeping ?(?:mask|pack)|워시오프|슬리핑|클레이/ },
+        { id: 'patch', label: 'Miếng dán / Patch', re: /mieng dan|\bpatch|패치/ },
+        { id: 'other', label: 'Mặt nạ khác', re: /mat na|\bmask\b|마스크/ }
+      ] },
+      { id: 'cleansing', label: 'Làm sạch', icon: '🫧', leaves: [
+        { id: 'foam', label: 'Sữa rửa mặt', re: /sua rua mat|gel rua mat|rua mat|cleansing ?foam|foam ?cleanser|\bcleanser|폼 ?클렌징|클렌징 ?폼|클렌저/ },
+        { id: 'oil', label: 'Dầu / Sáp tẩy trang', re: /tay trang (?:dang )?(?:dau|sap)|dau tay trang|sap tay trang|cleansing ?(?:oil|balm)|클렌징 ?(?:오일|밤)/ },
+        { id: 'water', label: 'Nước tẩy trang', re: /nuoc tay trang|cleansing ?water|micellar|클렌징 ?워터/ },
+        { id: 'peel', label: 'Tẩy da chết', re: /tay da chet|tay te bao chet|peeling|scrub|exfoli|gommage|필링|스크럽|각질/ },
+        { id: 'pad', label: 'Bông / Pad tẩy trang', re: /bong tay trang|pad tay trang|cotton ?pad|화장솜/ },
+        { id: 'other', label: 'Tẩy trang khác', re: /tay trang|cleansing|클렌징/ }
+      ] },
+      { id: 'sun', label: 'Chống nắng', icon: '☀️', leaves: [
+        { id: 'stick', label: 'Thỏi chống nắng', re: /thoi chong nang|sun ?stick|선 ?스틱/ },
+        { id: 'spray', label: 'Xịt / Cushion chống nắng', re: /xit chong nang|cushion chong nang|sun ?(?:spray|cushion)|선 ?(?:스프레이|쿠션)/ },
+        { id: 'cream', label: 'Kem chống nắng', re: /chong nang|sun ?(?:cream|screen|serum|essence|milk|gel)|sunscreen|\bspf|선 ?(?:크림|세럼|에센스|밀크|젤)|선케어/ }
+      ] },
+      { id: 'makeup', label: 'Trang điểm', icon: '💄', leaves: [
+        { id: 'lip', label: 'Son / Trang điểm môi', re: /\bson (?:kem|thoi|tint|bong|li|nuoc|duong mau|moi)|\bson\b|lip ?(?:tint|stick|gloss|liner|lacquer)|\btint\b|틴트|립스틱|립글로스|립 ?라이너/ },
+        { id: 'base', label: 'Cushion / Kem nền / Phấn', re: /cushion|kem nen|foundation|phan nuoc|phan phu|phan nen|\bpowder|concealer|che khuyet diem|primer|kem lot|\bbb\b|\bcc\b|쿠션|파운데이션|파우더|컨실러|프라이머/ },
+        { id: 'eye', label: 'Mắt / Mascara / Kẻ mắt', re: /phan mat|bang mat|eye ?shadow|palette|mascara|ke mat|eye ?liner|chi ke may|ke may|chan may|\bbrow|아이 ?섀도|섀도우|팔레트|마스카라|아이 ?라이너|브로우/ },
+        { id: 'cheek', label: 'Má hồng / Highlight / Tạo khối', re: /ma hong|phan ma|blush|highlight|tao khoi|contour|shading|블러셔|하이라이터|쉐딩|컨투어/ },
+        { id: 'tool', label: 'Cọ / Bông / Dụng cụ', re: /co trang diem|\bco (?:phan|tan|danh)|brush|bong mut|bong phan|puff|sponge|브러시|브러쉬|퍼프/ }
+      ] },
+      { id: 'body', label: 'Cơ thể & Răng miệng', icon: '🛁', leaves: [
+        { id: 'wash', label: 'Sữa tắm', re: /sua tam|body ?wash|바디 ?워시/ },
+        { id: 'lotion', label: 'Dưỡng thể', re: /duong the|sua duong the|kem duong the|body ?(?:lotion|cream|oil|butter)|바디 ?(?:로션|크림|오일)/ },
+        { id: 'hand', label: 'Kem tay / Chăm sóc tay', re: /kem (?:duong )?tay|hand ?cream|핸드 ?크림/ },
+        { id: 'deo', label: 'Khử mùi / Vệ sinh', re: /khu mui|deodorant|dung dich ve sinh|데오드란트|여성청결제/ },
+        { id: 'oral', label: 'Răng miệng', re: /kem danh rang|ban chai|nuoc suc mieng|toothpaste|toothbrush|치약|칫솔|가글/ }
+      ] },
+      { id: 'hair', label: 'Chăm sóc tóc', icon: '💇', leaves: [
+        { id: 'shampoo', label: 'Dầu gội', re: /dau goi|shampoo|샴푸/ },
+        { id: 'treat', label: 'Dầu xả / Ủ tóc', re: /dau xa|u toc|kem u|conditioner|hair ?(?:mask|pack|treatment)|헤어 ?(?:트리트먼트|팩|마스크)|트리트먼트|린스|컨디셔너/ },
+        { id: 'style', label: 'Dưỡng / Tạo kiểu tóc', re: /(?:tinh chat |serum |dau |xit |sap |keo |nuoc |kem )?(?:duong |tao kieu |xit )?toc\b|hair ?(?:oil|essence|serum|mist|spray|wax)|헤어 ?(?:오일|에센스|세럼|미스트|스프레이)|왁스/ }
+      ] },
+      { id: 'fragrance', label: 'Nước hoa', icon: '🌸', leaves: [
+        { id: 'perfume', label: 'Nước hoa', re: /nuoc hoa(?! hong)|perfume|eau de|\bedp\b|\bedt\b|향수|퍼퓸/ },
+        { id: 'mist', label: 'Xịt thơm / Body mist', re: /xit thom|body ?mist|바디 ?미스트/ },
+        { id: 'home', label: 'Tinh dầu / Nến thơm', re: /nen thom|tinh dau thom|khuech tan|diffuser|candle|디퓨저|캔들/ }
+      ] },
+      { id: 'health', label: 'Thực phẩm & Sức khỏe', icon: '🌿', leaves: [
+        { id: 'ginseng', label: 'Hồng sâm / Nhân sâm', re: /hong sam|nhan sam|ginseng|정관장|홍삼|인삼/ },
+        { id: 'supplement', label: 'Vitamin / Thực phẩm bổ sung', re: /vitamin|collagen|thuc pham (?:chuc nang|bo sung)|loi khuan|men vi sinh|probiotic|omega|lutein|비타민|콜라겐|유산균|영양제/ },
+        { id: 'food', label: 'Đồ ăn / Đồ uống', re: /\bbanh\b|\bkeo (?:deo|ngot)|\btra\b|ca phe|\bmi (?:tom|ly|goi)|ramen|ramyeon|snack|rong bien|kimchi|\bsua (?:chua|tuoi|bot)|과자|라면|커피|김치/ }
+      ] },
+      { id: 'fashion', label: 'Thời trang & Giày', icon: '👟', leaves: [
+        { id: 'shoes', label: 'Giày / Dép', re: /\bgiay\b|\bdep\b|sneaker|\bshoes?\b|sandal|\bboots?\b|slide|air force|air jordan|\bdunk\b|samba|gazelle|신발|스니커즈|운동화|슬리퍼/ },
+        { id: 'clothes', label: 'Quần áo', re: /\bao\b|\bquan\b|jacket|hoodie|t-?shirt|\btee\b|pants|\bcoat\b|sweatshirt|cardigan|\bvay\b|자켓|재킷|후드|티셔츠|팬츠|코트|맨투맨/ },
+        { id: 'acc', label: 'Túi / Mũ / Phụ kiện', re: /\btui\b|\bbalo\b|\bbag\b|backpack|\bmu\b|\bnon\b|\bcap\b|wallet|\bvi da\b|\btat\b|\bsocks?\b|가방|모자|지갑|양말|백팩/ }
+      ] },
+      { id: 'other', label: 'Hàng khác', icon: '📦', leaves: [
+        { id: 'home', label: 'Gia dụng', re: /gia dung|noi|chao|binh giu nhiet|coc|hop dung|khan|주방|텀블러|수건/ },
+        { id: 'kpop', label: 'Album / Đồ K-pop', re: /album|lightstick|photocard|앨범|응원봉|포토카드/ },
+        { id: 'other', label: 'Khác', re: null }
+      ] }
+    ];
+    const CAT_LEAF_LIST = [];
+    CATALOG_TAXONOMY.forEach((g, gi) => g.leaves.forEach((l, li) => { if (l.re) CAT_LEAF_LIST.push({ g, l, order: gi * 20 + li }); }));
+
+    function catPlainText(s) {
+      // bỏ phần quà tặng / quảng cáo trong ngoặc để "serum (tặng kèm toner)" không bị xếp nhầm thành toner
+      // normalize('NFC') để chữ Hàn ghép lại (bỏ dấu tiếng Việt làm chữ Hàn tách rời)
+      return normalizeText(String(s || '').replace(/\[[^\]]*\]|\([^)]*\)|（[^）]*）/g, ' ')).normalize('NFC').replace(/\s+/g, ' ');
+    }
+    // Tìm mục khớp: lấy mục có chữ khớp ĐỨNG SỚM NHẤT trong tên (tên tiếng Việt để loại sản phẩm ở đầu);
+    // tên tiếng Hàn thì loại sản phẩm thường ở cuối nên lấy chữ khớp đứng MUỘN NHẤT. Bằng nhau thì theo thứ tự bảng.
+    function catMatchText(text, preferLast) {
+      if (!text) return null;
+      let best = null;
+      CAT_LEAF_LIST.forEach(c => {
+        const re = new RegExp(c.l.re.source, 'g');
+        let m, pos = -1, len = 0;
+        while ((m = re.exec(text))) { pos = m.index; len = m[0].length; if (!preferLast) break; if (m[0] === '') re.lastIndex++; }
+        if (pos < 0) return;
+        // cùng chỗ thì cụm dài hơn thắng: "tinh chất dưỡng tóc" là đồ tóc, không phải serum da
+        const better = !best || (preferLast ? pos > best.pos : pos < best.pos) || (pos === best.pos && (len > best.len || (len === best.len && c.order < best.order)));
+        if (better) best = { pos, len, order: c.order, g: c.g, l: c.l };
+      });
+      return best;
+    }
+    const catCache = new Map();
+    function classifyProduct(p) {
+      const key = `${p.title}|${p.subCategory}|${p.category}|${p.titleKo || ''}|${p.mall}|${p.brand}`;
+      if (catCache.has(key)) return catCache.get(key);
+      let hit = catMatchText(catPlainText(p.title), false)
+        || catMatchText(catPlainText(`${p.subCategory} ${p.category}`), false)
+        || catMatchText(catPlainText(p.titleKo), true);
+      let res;
+      if (hit) res = { group: hit.g.id, leaf: hit.l.id };
+      else {
+        // Không đọc ra loại: đoán theo sàn / danh mục
+        const where = normalizeText(`${p.mall} ${p.category} ${p.brand}`);
+        if (/kream|musinsa|nike|adidas|new balance|thoi trang|giay/.test(where)) res = { group: 'fashion', leaf: 'clothes' };
+        else if (/olive|my pham|skincare/.test(where)) res = { group: 'skincare', leaf: 'other' };
+        else res = { group: 'other', leaf: 'other' };
+      }
+      // Hàng thời trang (KREAM, Musinsa, Nike...) mà đọc ra "Dưỡng da khác" thì đưa về thời trang
+      if (res.group === 'skincare' && res.leaf === 'other' && /kream|musinsa/.test(normalizeText(p.mall))) res = { group: 'fashion', leaf: 'clothes' };
+      catCache.set(key, res);
+      return res;
+    }
+    function catLabel(value) {
+      const [gid, lid] = String(value || '').split('/');
+      const g = CATALOG_TAXONOMY.find(x => x.id === gid);
+      if (!g) return value;
+      const l = lid && g.leaves.find(x => x.id === lid);
+      return l ? `${g.label} › ${l.label}` : g.label;
+    }
+
+    // ----- Hãng: gom đủ các hãng có trong kho, tên Hàn / viết hoa khác nhau gộp về 1 tên -----
+    function brandLookupKey(s) { return searchNorm(s).replace(/ /g, ''); }
+    let brandAliasIndex = null;
+    function getBrandAliasIndex() {
+      if (brandAliasIndex) return brandAliasIndex;
+      const exact = new Map(), inTitle = [];
+      Object.keys(BRAND_ALIASES).forEach(label => {
+        [label].concat(BRAND_ALIASES[label]).forEach(a => {
+          const k = brandLookupKey(a);
+          if (k && !exact.has(k)) exact.set(k, label);
+          if (k.length >= 3 || /[가-힣]{2,}/.test(a)) inTitle.push({ label, n: searchNorm(a) });
+        });
+      });
+      inTitle.sort((a, b) => b.n.length - a.n.length);   // tên dài khớp trước ("dr jart" trước "dr")
+      brandAliasIndex = { exact, inTitle };
+      return brandAliasIndex;
+    }
+    function findBrandInText(text) {
+      const t = ' ' + searchNorm(text) + ' ';
+      const hit = getBrandAliasIndex().inTitle.find(x => t.includes(' ' + x.n + ' ') || (/[가-힣]/.test(x.n) && t.includes(x.n)));
+      return hit ? hit.label : '';
+    }
+    const brandCache = new Map();
+    function productBrandLabel(p) {
+      const key = `${p.brand}|${p.brandEn || ''}|${p.title}|${p.titleKo || ''}|${p.mall}`;
+      if (brandCache.has(key)) return brandCache.get(key);
+      const idx = getBrandAliasIndex();
+      const bad = b => !b || /^(olive ?young|올리브영|chính hãng|chinh hang|coupang|kream|musinsa|sản phẩm hàn quốc)$/i.test(String(b).trim());
+      let label = '';
+      for (const b of [p.brandEn, p.brand]) {
+        if (bad(b)) continue;
+        const k = brandLookupKey(b);
+        if (idx.exact.has(k)) { label = idx.exact.get(k); break; }
+      }
+      if (!label) label = findBrandInText(`${p.title} ${p.titleKo || ''}`);
+      if (!label) {
+        const raw = [p.brandEn, p.brand].find(b => !bad(b) && !HANGUL_RE.test(b)) || [p.brandEn, p.brand].find(b => !bad(b)) || '';
+        label = String(raw).trim();
+        // "MEDIHEAL" → "Mediheal" cho đồng đều (tên ngắn viết hoa như COSRX, AHC, 3CE giữ nguyên)
+        if (label.length > 5 && label === label.toUpperCase() && /[A-Z]/.test(label)) label = label.charAt(0) + label.slice(1).toLowerCase();
+      }
+      brandCache.set(key, label);
+      return label;
+    }
+
+    // ----- Đếm & vẽ menu -----
+    let navStatsCache = { list: null, sig: '' };
+    function getCatalogStats() {
+      const list = currentProductsList;
+      const sig = list.length + '|' + list.map(p => p.title).join('').length;
+      if (navStatsCache.list === list && navStatsCache.sig === sig) return navStatsCache;
+      const brands = new Map(), cats = {};
+      list.forEach(p => {
+        const b = productBrandLabel(p);
+        if (b) {
+          const k = brandLookupKey(b);
+          if (!brands.has(k)) brands.set(k, { label: b, count: 0 });
+          brands.get(k).count++;
+        }
+        const c = classifyProduct(p);
+        cats[c.group] = (cats[c.group] || 0) + 1;
+        cats[c.group + '/' + c.leaf] = (cats[c.group + '/' + c.leaf] || 0) + 1;
+      });
+      navStatsCache = { list, sig, brands: Array.from(brands.values()), cats };
+      return navStatsCache;
+    }
+
+    function brandMenuHtml(stats, opts) {
+      const all = stats.brands.slice();
+      if (!all.length) return `<div class="text-xs text-slate-400 px-2 py-3">${productsLoaded ? 'Chưa có hãng nào trong kho.' : 'Đang tải danh sách hãng...'}</div>`;
+      const go = b => `switchPageView('catalog', { filterType: 'brandKey', value: ${escapeHtml(JSON.stringify(b.label))} })${opts && opts.sheet ? ';closeBrowseSheet()' : ''}`;
+      const link = b => `<button type="button" onclick="${go(b)}" class="mm-link"><span class="truncate">${escapeHtml(b.label)}</span><span class="mm-count">${b.count}</span></button>`;
+      const top = all.slice().sort((a, b) => b.count - a.count).slice(0, 8);
+      const az = all.slice().sort((a, b) => a.label.localeCompare(b.label, 'en', { sensitivity: 'base' }));
+      return `
+        <div class="text-[11px] font-black text-sky-800 uppercase px-2 mb-1">Hãng nhiều hàng nhất</div>
+        <div class="grid grid-cols-2 ${opts && opts.sheet ? '' : 'sm:grid-cols-4'} gap-x-2 mb-3">${top.map(link).join('')}</div>
+        <div class="border-t border-slate-100 pt-2 text-[11px] font-black text-sky-800 uppercase px-2 mb-1">Tất cả ${all.length} hãng (A-Z)</div>
+        <div class="grid grid-cols-2 ${opts && opts.sheet ? '' : 'sm:grid-cols-4'} gap-x-2">${az.map(link).join('')}</div>`;
+    }
+
+    function categoryMenuHtml(stats, opts) {
+      const loaded = productsLoaded && currentProductsList.length > 0;
+      const close = opts && opts.sheet ? ';closeBrowseSheet()' : '';
+      const groups = CATALOG_TAXONOMY.filter(g => !loaded || stats.cats[g.id]);
+      if (!groups.length) return '<div class="text-xs text-slate-400 px-2 py-3">Chưa có sản phẩm.</div>';
+      return `<div class="grid grid-cols-1 ${opts && opts.sheet ? '' : 'sm:grid-cols-3'} gap-x-4 gap-y-3">` + groups.map(g => {
+        const leaves = g.leaves.filter(l => !loaded || stats.cats[g.id + '/' + l.id]);
+        const cnt = v => loaded ? `<span class="mm-count">${stats.cats[v] || 0}</span>` : '';
+        return `<div>
+          <button type="button" onclick="switchPageView('catalog', { filterType: 'cat', value: '${g.id}' })${close}" class="mm-link" style="font-weight:800;color:#0c4a6e"><span>${g.icon} ${escapeHtml(g.label)}</span>${cnt(g.id)}</button>
+          ${leaves.map(l => `<button type="button" onclick="switchPageView('catalog', { filterType: 'cat', value: '${g.id}/${l.id}' })${close}" class="mm-link" style="padding-left:28px"><span>${escapeHtml(l.label)}</span>${cnt(g.id + '/' + l.id)}</button>`).join('')}
+        </div>`;
+      }).join('') + '</div>';
+    }
+
+    function renderNavMenus() {
+      const stats = getCatalogStats();
+      const bm = document.getElementById('navBrandMenu');
+      if (bm) bm.innerHTML = brandMenuHtml(stats);
+      const cm = document.getElementById('navCategoryMenu');
+      if (cm) cm.innerHTML = categoryMenuHtml(stats);
+      const sheet = document.getElementById('browseSheet');
+      if (sheet && !sheet.classList.contains('hidden')) renderBrowseSheet();
+    }
+
+    // Hàng chip mục con khi đang xem 1 nhóm loại sản phẩm
+    function renderCatalogSubChips() {
+      const box = document.getElementById('catalogSubChips');
+      if (!box) return;
+      const f = currentCatalogFilter || {};
+      if (f.type !== 'cat') { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const [gid, lid] = String(f.value || '').split('/');
+      const g = CATALOG_TAXONOMY.find(x => x.id === gid);
+      if (!g) { box.classList.add('hidden'); return; }
+      const stats = getCatalogStats();
+      const chip = (val, label, on, n) => `<button type="button" onclick="switchPageView('catalog', { filterType: 'cat', value: '${val}' })" class="px-3 py-1.5 rounded-full shrink-0 cursor-pointer ${on ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-800 hover:bg-sky-100'}">${escapeHtml(label)}${n !== undefined ? ` · ${n}` : ''}</button>`;
+      box.innerHTML = chip(g.id, `${g.icon} Tất cả ${g.label}`, !lid, stats.cats[g.id] || 0)
+        + g.leaves.filter(l => stats.cats[g.id + '/' + l.id]).map(l => chip(`${g.id}/${l.id}`, l.label, lid === l.id, stats.cats[g.id + '/' + l.id])).join('');
+      box.classList.remove('hidden');
+    }
+
+    // Điện thoại: bảng chọn Hãng / Loại sản phẩm trượt từ dưới lên
+    let browseSheetTab = 'cat';
+    function openBrowseSheet(tab) {
+      browseSheetTab = tab === 'brand' ? 'brand' : 'cat';
+      let sheet = document.getElementById('browseSheet');
+      if (!sheet) {
+        sheet = document.createElement('div');
+        sheet.id = 'browseSheet';
+        sheet.className = 'browse-sheet fixed inset-0 z-[100000] hidden';
+        sheet.innerHTML = `
+          <div class="absolute inset-0 bg-slate-900/50" onclick="closeBrowseSheet()"></div>
+          <div class="absolute left-0 right-0 bottom-0 max-h-[85vh] bg-white rounded-t-3xl shadow-2xl flex flex-col">
+            <div class="flex items-center gap-2 p-3 border-b border-slate-100">
+              <button type="button" id="browseTab-cat" onclick="openBrowseSheet('cat')" class="px-3 py-1.5 rounded-full text-xs font-bold">🗂️ Loại sản phẩm</button>
+              <button type="button" id="browseTab-brand" onclick="openBrowseSheet('brand')" class="px-3 py-1.5 rounded-full text-xs font-bold">🏷️ Hãng</button>
+              <button type="button" onclick="closeBrowseSheet()" class="ml-auto w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold" aria-label="Đóng">✕</button>
+            </div>
+            <div id="browseSheetBody" class="overflow-y-auto p-3"></div>
+          </div>`;
+        document.body.appendChild(sheet);
+      }
+      sheet.classList.remove('hidden');
+      renderBrowseSheet();
+    }
+    function renderBrowseSheet() {
+      const stats = getCatalogStats();
+      const body = document.getElementById('browseSheetBody');
+      if (body) body.innerHTML = browseSheetTab === 'brand' ? brandMenuHtml(stats, { sheet: true }) : categoryMenuHtml(stats, { sheet: true });
+      ['cat', 'brand'].forEach(t => {
+        const b = document.getElementById('browseTab-' + t);
+        if (b) b.className = 'px-3 py-1.5 rounded-full text-xs font-bold ' + (t === browseSheetTab ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700');
+      });
+    }
+    function closeBrowseSheet() {
+      const sheet = document.getElementById('browseSheet');
+      if (sheet) sheet.classList.add('hidden');
+    }
+
     function getFilteredProductsList() {
       const list = currentProductsList;
       const { type, value } = currentCatalogFilter || { type: 'all', value: '' };
@@ -2240,6 +2509,8 @@
         return list.filter(p => squash(p.subCategory) === val || (rule && rule.test(`${p.title} ${p.subCategory}`)));
       }
       if (type === 'sale') return list.filter(p => p.isSale);
+      if (type === 'brandKey') { const k = brandLookupKey(value); return list.filter(p => brandLookupKey(productBrandLabel(p)) === k); }
+      if (type === 'cat') { const [gid, lid] = String(value || '').split('/'); return list.filter(p => { const c = classifyProduct(p); return c.group === gid && (!lid || c.leaf === lid); }); }
       return list;
     }
 
@@ -2271,10 +2542,13 @@
         mall: `SÀN: ${filterVal.toUpperCase()}`,
         category: `DANH MỤC: ${filterVal.toUpperCase()}`,
         subCategory: `LOẠI: ${filterVal.toUpperCase()}`,
+        brandKey: `HÃNG: ${filterVal.toUpperCase()}`,
+        cat: `LOẠI: ${catLabel(filterVal).toUpperCase()}`,
         search: `KẾT QUẢ TÌM KIẾM: "${filterVal.toUpperCase()}"`
       };
       const headerTitle = document.getElementById('catalogViewHeaderTitle');
       if (headerTitle) headerTitle.textContent = titles[filterType] || 'SẢN PHẨM';
+      renderCatalogSubChips();
 
       if (!productsLoaded && currentProductsList.length === 0) {
         grid.innerHTML = skeletonCardsHtml(8);
@@ -2285,17 +2559,47 @@
         return;
       }
       if (filtered.length === 0) {
+        const web = koreanWebForFilter();
         grid.innerHTML = `
           <div class="col-span-full py-12 text-center space-y-3">
             <div class="text-slate-400 text-sm">Chưa có sản phẩm nào trong mục này.</div>
+            ${web ? `<div class="text-slate-600 text-xs max-w-md mx-auto">Anh/chị mở web ${escapeHtml(web.name)} để chọn món, chọn xong copy link sản phẩm rồi dán vào form đặt hàng, HàBu báo giá về tay ngay.</div>` : ''}
             <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+              ${web ? `<a href="${escapeHtml(web.url)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white">🛒 Mở web ${escapeHtml(web.name)} để chọn hàng ↗</a>` : ''}
+              <button type="button" onclick="switchPageView('order')" class="px-4 py-2 rounded-xl ${web ? 'bg-amber-50 hover:bg-amber-100 text-amber-800' : 'bg-sky-600 hover:bg-sky-700 text-white'}">🔗 Đã có link? Dán vào form đặt hàng</button>
               <button type="button" onclick="switchSmartCatalogFilter('all')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Xem tất cả sản phẩm</button>
-              <button type="button" onclick="switchPageView('order')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white">Đặt theo link web Hàn</button>
             </div>
           </div>`;
         return;
       }
       grid.innerHTML = filtered.map(renderProductCardHtml).join('');
+    }
+
+    // Mục đang xem chưa có hàng → mở web Hàn để khách tự chọn món (trước đây nút "Đặt theo link web Hàn" chỉ quay về form)
+    const KOREAN_WEB = {
+      'olive young': { name: 'Olive Young', url: 'https://www.oliveyoung.co.kr/store/main/main.do' },
+      'kream': { name: 'KREAM', url: 'https://kream.co.kr/' },
+      'musinsa': { name: 'Musinsa', url: 'https://www.musinsa.com/' },
+      'coupang': { name: 'Coupang', url: 'https://www.coupang.com/' },
+      'nike': { name: 'Nike Hàn Quốc', url: 'https://www.nike.com/kr/' },
+      'adidas': { name: 'Adidas Hàn Quốc', url: 'https://www.adidas.co.kr/' }
+    };
+    function koreanWebForFilter() {
+      const f = currentCatalogFilter || {};
+      const v = normalizeText(f.value || '').trim();
+      const val = String(f.value || '');
+      if (f.type === 'mall') return KOREAN_WEB[v] || null;
+      if (f.type === 'brand' || f.type === 'brandKey') {
+        if (KOREAN_WEB[v]) return KOREAN_WEB[v];
+        return { name: 'Olive Young', url: 'https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=' + encodeURIComponent(val) };
+      }
+      if (f.type === 'category' || f.type === 'subCategory') return KOREAN_WEB['olive young'];
+      if (f.type === 'cat') {
+        if (val.startsWith('fashion')) return KOREAN_WEB['musinsa'];
+        if (val.startsWith('health') || val.startsWith('other')) return KOREAN_WEB['coupang'];
+        return KOREAN_WEB['olive young'];
+      }
+      return null;
     }
 
     // Không tìm thấy sản phẩm: gợi ý hãng/tác vụ gần giống + cách đặt khác
@@ -2426,7 +2730,23 @@
       'Rom&nd': ['롬앤', 'romand'], 'Peripera': ['페리페라'], 'Isntree': ['이즈앤트리'], 'SKIN1004': ['스킨1004', 'skin 1004'],
       'Numbuzin': ['넘버즈인'], 'Bioheal BOH': ['바이오힐보', 'bioheal', 'boh'], 'Medianswer': ['메디앤서'], 'Tonymoly': ['토니모리'],
       'KGC Hồng Sâm': ['정관장', 'hong sam', 'kgc', 'everytime'], 'Nike': ['나이키'], 'Adidas': ['아디다스'],
-      'New Balance': ['뉴발란스', 'nb'], 'Salomon': ['살로몬'], 'The North Face': ['노스페이스', 'north face', 'tnf'], 'Asics': ['아식스']
+      'New Balance': ['뉴발란스', 'nb'], 'Salomon': ['살로몬'], 'The North Face': ['노스페이스', 'north face', 'tnf'], 'Asics': ['아식스'],
+      // thêm 12/2026: menu "Hãng" tự gom hãng từ tên sản phẩm; tên Hàn dưới đây để tên Hàn / tên Anh gộp về đúng 1 hãng
+      'Amuse': ['어뮤즈'], 'Beplain': ['비플레인', 'be plain'], 'Jung Saem Mool': ['정샘물', 'jungsaemmool'], 'The Whoo': ['더후', 'whoo', 'the history of whoo'],
+      'Fation': ['파티온'], 'Hera': ['헤라'], 'AHC': [], 'Banila Co': ['바닐라코', 'banilaco'], 'Espoir': ['에스쁘아'],
+      '3CE': [], 'Hince': ['힌스'], 'Dasique': ['데이지크'], 'Wakemake': ['웨이크메이크'], 'Fwee': ['퓌'], 'Holika Holika': ['홀리카홀리카'],
+      'Mamonde': ['마몽드'], 'Missha': ['미샤'], 'Abib': ['아비브'], 'Mixsoon': ['믹순'], 'Manyo': ['마녀공장', 'ma nyo', 'manyo factory'],
+      'Some By Mi': ['썸바이미', 'somebymi'], 'Goodal': ['구달'], 'Dr.Jart+': ['닥터자르트', 'dr jart', 'drjart'], 'Skinfood': ['스킨푸드', 'skin food'],
+      'Pyunkang Yul': ['편강율'], 'The Face Shop': ['더페이스샵', 'thefaceshop'], 'Nature Republic': ['네이처리퍼블릭'], 'Mise en scène': ['미쟝센', 'mise en scene'],
+      'Ryo': ['려'], 'Daeng Gi Meo Ri': ['댕기머리'], 'Aromatica': ['아로마티카'], 'Kundal': ['쿤달'], 'Happy Bath': ['해피바스'], 'VT': ['브이티', 'vt cosmetics'],
+      'Celimax': ['셀리맥스'], 'Primera': ['프리메라'], 'IOPE': ['아이오페'], 'CNP': ['차앤박', 'cnp laboratory'], 'Tirtir': ['티르티르'], 'Lilybyred': ['릴리바이레드'],
+      'Merzy': ['머지'], 'Unleashia': ['언리시아'], 'Colorgram': ['컬러그램'], 'Bbia': ['삐아'], 'Mediflower': ['메디플라워'], 'Purito': ['퓨리토'],
+      'Axis-Y': ['엑시스와이'], 'Haruharu Wonder': ['하루하루원더'], 'Dr.Ceuracle': ['닥터시라클'], 'Ongredients': ['온그리디언츠'], 'Hanyul': ['한율'],
+      'Physiogel': ['피지오겔'], 'Bioderma': ['바이오더마'], 'La Roche-Posay': ['라로슈포제', 'la roche posay'], 'Avene': ['아벤느'],
+      'Wellderma': ['웰더마'], 'Make P:rem': ['메이크프렘', 'make prem'], 'Jumiso': ['주미소'], 'Rovectin': ['로벡틴'], 'Benton': ['벤튼'],
+      'Heimish': ['헤이미쉬'], 'Klairs': ['클레어스'], 'Ample:N': ['앰플엔', 'ample n'], 'Fillimilli': ['필리밀리'], 'Tamburins': ['탬버린즈'],
+      'Nonfiction': ['논픽션'], 'Ottogi': ['오뚜기'], 'Nongshim': ['농심'], 'Samyang': ['삼양', 'buldak', '불닭'],
+      'Converse': ['컨버스'], 'Vans': ['반스'], 'Puma': ['푸마'], 'Mardi Mercredi': ['마르디메크르디'], 'Matin Kim': ['마뗑킴'], 'Covernat': ['커버낫']
     };
 
     // Sàn & loại sản phẩm
@@ -2778,7 +3098,7 @@
     }
 
     // ---------- 7. CHUYỂN TRANG (có hỗ trợ nút Back của điện thoại) ----------
-    const NAV_FOR_FILTER = { all: 'navBtn-brand', brand: 'navBtn-brand', mall: 'navBtn-brand', search: 'navBtn-brand', category: 'navBtn-category', subCategory: 'navBtn-category', sale: 'navBtn-sale' };
+    const NAV_FOR_FILTER = { all: 'navBtn-brand', brand: 'navBtn-brand', mall: 'navBtn-brand', search: 'navBtn-brand', category: 'navBtn-category', subCategory: 'navBtn-category', cat: 'navBtn-category', brandKey: 'navBtn-brand', sale: 'navBtn-sale' };
 
     function switchPageView(viewName, filterParams, options) {
       options = options || {};
