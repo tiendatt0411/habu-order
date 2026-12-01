@@ -11,7 +11,7 @@
   <!-- Tesseract (đọc chữ trong ảnh) giờ chỉ tải khi khách dùng tính năng Gửi ảnh -> web mở nhanh hơn -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,600&family=Montserrat:wght@800;900&family=Marcellus&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="sky.jpg">
   <script>
     tailwind.config = {
@@ -19,7 +19,7 @@
         extend: {
           fontFamily: {
             sans: ['"Be Vietnam Pro"', 'sans-serif'],
-            display: ['"Montserrat"', '"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Be Vietnam Pro"', 'sans-serif'],   // cả web dùng 1 font duy nhất
           },
           colors: {
             habu: {
@@ -42,7 +42,7 @@
       overflow-x: hidden;
     }
     .hero-headline {
-      font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+      font-family: 'Be Vietnam Pro', sans-serif;
       letter-spacing: -0.015em;
     }
     .card-gold-texture {
@@ -153,8 +153,8 @@
     }
     .h-title {
       left: 0; right: 0; top: 9.5%; margin: 0; text-align: center; z-index: 2;
-      font-family: 'Marcellus', 'Be Vietnam Pro', serif; font-weight: 400; color: #15244d;
-      font-size: 6.4cqw; line-height: 1.05; letter-spacing: .045em; white-space: nowrap;
+      font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; color: #15244d;
+      font-size: 6cqw; line-height: 1.05; letter-spacing: .06em; white-space: nowrap;
       text-shadow: 0 .12cqw .5cqw rgba(255, 255, 255, .6);
     }
     .h-pill {
@@ -212,6 +212,7 @@
     }
     .h-bottom .h-break { display: block; }
     .h-path-anim { animation: hbDash 30s linear infinite; }
+    .h-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
     @keyframes hbDash { to { stroke-dashoffset: -400; } }
 
     /* Điện thoại & máy tính bảng: xếp dọc */
@@ -221,7 +222,7 @@
       .h-paths { display: none; }
       .h-art { position: absolute !important; left: -40px !important; top: -10px !important; width: 230px; opacity: .38; }
       .h-art-fade { display: none; }
-      .h-title { order: 1; font-size: clamp(38px, 11.2vw, 64px); margin-top: 6px; }
+      .h-title { order: 1; font-size: clamp(34px, 10.4vw, 60px); margin-top: 6px; }
       .h-pill { order: 2; margin-top: 12px; padding: 7px 18px; font-size: clamp(13px, 3.5vw, 15px); }
       .h-script { order: 3; width: 100%; margin-top: 22px; text-align: center; font-size: clamp(27px, 7.6vw, 40px); }
       .h-script .h-br { display: none; }
@@ -497,6 +498,7 @@
     
     <!-- BANNER ĐẦU TRANG (thiết kế 11/2026: nền trời xanh – kem, thẻ vàng, thùng HÀBU AIR CARGO) -->
     <section class="habu-hero" id="habuHero" aria-label="HàBu Order – Order & vận chuyển hàng Hàn">
+      <canvas class="h-snow" id="heroSnow" aria-hidden="true"></canvas>
       <div class="hero-stage">
         <svg class="h-paths" viewBox="0 0 1376 768" fill="none" aria-hidden="true">
           <g stroke="#9db8d6" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round" opacity=".85">
@@ -4577,9 +4579,89 @@ Sau đó điền tên, SĐT, địa chỉ và bấm <strong>Gửi đơn</strong>
     // ---------- 15. BANNER ĐẦU TRANG ----------
     // Máy bay chạy bằng animateMotion trong SVG. Người dùng chọn "giảm chuyển động" → máy bay đứng yên giữa đường bay.
     function initHeroBanner() {
+      const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
       const svg = document.querySelector('#habuHero .h-paths');
-      if (!svg || !window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      try { svg.pauseAnimations(); svg.setCurrentTime(6); } catch (e) {}
+      if (svg && reduce) { try { svg.pauseAnimations(); svg.setCurrentTime(6); } catch (e) {} }
+      initHeroSnow(reduce);
+    }
+
+    // Tuyết rơi trên banner (canvas nhẹ): chỉ chạy khi banner đang hiện trên màn hình và tab đang mở
+    function initHeroSnow(reduce) {
+      const hero = document.getElementById('habuHero');
+      const cv = document.getElementById('heroSnow');
+      if (!hero || !cv || !cv.getContext) return;
+      const ctx = cv.getContext('2d');
+      let W = 0, H = 0, dpr = 1, flakes = [], raf = 0, visible = true, last = 0;
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      function makeFlake(top) {
+        const crystal = Math.random() < 0.16;
+        const r = crystal ? rnd(5, 9) : rnd(1.6, 4.2);
+        return { x: rnd(0, W), y: top ? rnd(-H, 0) : rnd(0, H), r, crystal,
+          vy: rnd(18, 42) * (0.6 + r / 6), sway: rnd(8, 26), phase: rnd(0, Math.PI * 2), sp: rnd(.4, 1.1),
+          rot: rnd(0, Math.PI), vr: rnd(-.6, .6), a: rnd(.75, 1) };
+      }
+      function resize() {
+        const box = hero.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = box.width; H = box.height;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.round(Math.min(150, Math.max(45, W * H / 8000)));
+        flakes = Array.from({ length: n }, () => makeFlake(false));
+        if (reduce) draw(0);
+      }
+      function drawCrystal(f) {
+        ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+        ctx.strokeStyle = `rgba(255,255,255,${f.a})`; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(60,105,165,.5)'; ctx.shadowBlur = 4;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = i * Math.PI / 3, cx = Math.cos(ang), sy = Math.sin(ang);
+          ctx.moveTo(0, 0); ctx.lineTo(cx * f.r, sy * f.r);
+          const bx = cx * f.r * .55, by = sy * f.r * .55, b = f.r * .32;
+          ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ang + .7) * b, by + Math.sin(ang + .7) * b);
+          ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ang - .7) * b, by + Math.sin(ang - .7) * b);
+        }
+        ctx.stroke(); ctx.restore();
+      }
+      function draw(dt) {
+        ctx.clearRect(0, 0, W, H);
+        for (const f of flakes) {
+          if (dt) {
+            f.phase += f.sp * dt; f.y += f.vy * dt; f.x += Math.sin(f.phase) * f.sway * dt; f.rot += f.vr * dt;
+            if (f.y - f.r > H) { Object.assign(f, makeFlake(true)); f.y = -f.r - rnd(0, 40); }
+            if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+          }
+          if (f.crystal) { drawCrystal(f); continue; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+          ctx.shadowColor = 'rgba(60,105,165,.5)'; ctx.shadowBlur = 4;
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      }
+      function loop(t) {
+        raf = 0;
+        if (!visible || document.hidden) return;
+        const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+        draw(dt);
+        raf = requestAnimationFrame(loop);
+      }
+      function start() { if (!reduce && !raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
+      resize();
+      let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+      if (reduce) return;   // giảm chuyển động: tuyết đứng yên
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => {
+          visible = es[0].isIntersecting;
+          if (!visible) return;
+          const b = hero.getBoundingClientRect();
+          if (Math.abs(b.width - W) > 1 || Math.abs(b.height - H) > 1) resize();
+          start();
+        }).observe(hero);
+      }
+      document.addEventListener('visibilitychange', start);
+      start();
     }
 
     // ---------- 15b. TRANG CHÍNH SÁCH ----------
